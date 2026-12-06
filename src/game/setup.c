@@ -43,6 +43,8 @@ extern u32 unlockedCharacters[6];
 s32 chrStartingWeapons[100];
 s32 chrPadnums[100];
 
+extern int weaponProgressionType;
+
 extern int randomEnemyWeapons;
 
 extern int hasPickupsanity;
@@ -773,6 +775,7 @@ void setupPlaceWeapon(struct weaponobj *weapon, s32 cmdindex)
 								|| (g_Vars.stagenum == STAGE_ESCAPE // Double Falcon 2 (scope)
 									&& chr->chrnum == 0x0024)
 								|| (g_Vars.stagenum == STAGE_AIRBASE // Double DY357 Magnum
+									&& weapon->weaponnum == WEAPON_DY357MAGNUM
 									&& chr->chrnum == 0x0012)
 								|| (g_Vars.stagenum == STAGE_CRASHSITE // DY357-LX
 									&& chr->chrnum == 1)
@@ -784,10 +787,16 @@ void setupPlaceWeapon(struct weaponobj *weapon, s32 cmdindex)
 									&& chr->chrnum == 0x0008)
 								|| (g_Vars.stagenum == STAGE_DEEPSEA // Shotgun near Shield
 									&& chr->chrnum == 0x3f) 
+								|| (g_Vars.stagenum == STAGE_ATTACKSHIP // Mauler
+									&& chr->chrnum == 0x01
+									&& weaponProgressionType == WEAPONPROG_DISABLED)
 								|| (g_Vars.stagenum == STAGE_ATTACKSHIP // Double Mauler
 									&& chr->chrnum == 0x002d)
 								|| (g_Vars.stagenum == STAGE_MBR // Double CMP150
 									&& chr->chrnum == 0x000f)
+								|| (g_Vars.stagenum == STAGE_MAIANSOS // Falcon 2
+									&& chr->chrnum == 0x45
+									&& weaponProgressionType == WEAPONPROG_DISABLED)
 								|| (g_Vars.stagenum == STAGE_MAIANSOS // Double DY357-LX
 									&& chr->chrnum == 0x000b))) {
 							break;
@@ -806,6 +815,14 @@ void setupPlaceWeapon(struct weaponobj *weapon, s32 cmdindex)
 						}
 						break;
 					case WEAPON_K7AVENGER:
+						// Don't replace K7 guard's weapon in Air Base so
+						// you have a weapon for the rest of the mission.
+						if (g_Vars.stagenum == STAGE_AIRBASE
+								&& chr->chrnum == 0x0012
+								&& weaponProgressionType == WEAPONPROG_DISABLED) {
+							break;
+						}
+
 						// Don't replace the K7 guard's weapon in Investigation
 						// because it would make an objective impossible.
 						// @bug: It's still replaced on PD mode difficulty.
