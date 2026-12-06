@@ -17724,7 +17724,9 @@ s32 propPickupByPlayer(struct prop *prop, bool showhudmsg)
 					&& weapon->weaponnum <= WEAPON_PSYCHOSISGUN
 					&& !g_Vars.normmplayerisrunning) {
 
-				if ((g_Vars.stagenum == STAGE_INVESTIGATION
+				if ((g_Vars.stagenum == STAGE_CITRAINING
+						&& weapon->weaponnum == WEAPON_FALCON2)
+						|| (g_Vars.stagenum == STAGE_INVESTIGATION
 						&& weapon->weaponnum == WEAPON_K7AVENGER)
 						|| (g_Vars.stagenum == STAGE_CHICAGO
 						&& weapon->weaponnum == WEAPON_REMOTEMINE)
