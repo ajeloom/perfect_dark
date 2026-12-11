@@ -1269,16 +1269,40 @@ void invRemoveLockedWeapons(void)
 				continue;
 			}
 
-			if ((g_Vars.stagenum == STAGE_CHICAGO
-					|| g_Vars.stagenum == STAGE_G5BUILDING)
+			// Don't remove weapons you can pick up early
+			if (g_Vars.stagenum == STAGE_INVESTIGATION
+					&& i == WEAPON_K7AVENGER
+					&& invHasSingleWeaponExcAllGuns(WEAPON_K7AVENGER)) {
+				continue;
+			}
+
+			if (g_Vars.stagenum == STAGE_CHICAGO
 					&& i == WEAPON_REMOTEMINE
-					&& unlockedWeapons[WEAPON_REMOTEMINE] == 1) {
+					&& invHasSingleWeaponExcAllGuns(WEAPON_REMOTEMINE)) {
 				continue;
 			}
 
 			if (g_Vars.stagenum == STAGE_AIRFORCEONE
 					&& i == WEAPON_TIMEDMINE
-					&& unlockedWeapons[WEAPON_TIMEDMINE] == 1) {
+					&& invHasSingleWeaponExcAllGuns(WEAPON_TIMEDMINE)) {
+				continue;
+			}
+
+			if (g_Vars.stagenum == STAGE_DEEPSEA
+					&& i == WEAPON_FARSIGHT
+					&& invHasSingleWeaponExcAllGuns(WEAPON_FARSIGHT)) {
+				continue;
+			}
+
+			if (g_Vars.stagenum == STAGE_DEFENSE
+					&& i == WEAPON_RCP120
+					&& invHasSingleWeaponExcAllGuns(WEAPON_RCP120)) {
+				continue;
+			}
+
+			if (g_Vars.stagenum == STAGE_G5BUILDING
+					&& i == WEAPON_REMOTEMINE
+					&& unlockedWeapons[WEAPON_REMOTEMINE] == 1) {
 				continue;
 			}
 
@@ -1286,12 +1310,6 @@ void invRemoveLockedWeapons(void)
 					|| g_Vars.stagenum == STAGE_DEFENSE) 
 					&& i == WEAPON_COMBATBOOST
 					&& unlockedWeapons[WEAPON_COMBATBOOST] == 1) {
-				continue;
-			}
-
-			if (g_Vars.stagenum == STAGE_DEEPSEA 
-					&& i == WEAPON_FARSIGHT
-					&& unlockedWeapons[WEAPON_FARSIGHT] == 1) {
 				continue;
 			}
 
