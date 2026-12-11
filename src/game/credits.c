@@ -27,6 +27,11 @@
 #ifndef PLATFORM_N64
 #include "input.h"
 #endif
+#include "archipelago.h"
+
+extern int completionGoal;
+extern int cheeseCount;
+extern int requiredCheese;
 
 /**
  * Credits
@@ -1901,6 +1906,10 @@ Gfx *creditsDraw(Gfx *gdl)
 
 		setNumPlayers(1);
 		mainChangeToStage(g_TitleNextStage);
+
+		if (completionGoal == 1 && cheeseCount >= requiredCheese) {
+			ReachedGoal();
+		}
 
 		g_Vars.bondplayernum = 0;
 		g_Vars.coopplayernum = -1;

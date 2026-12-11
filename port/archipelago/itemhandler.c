@@ -22,6 +22,7 @@
 #include "lib/rng.h"
 #include "lib/snd.h"
 #include "lib/str.h"
+#include "lib/vi.h"
 #include "archipelago.h"
 #include "aphudmsg.h"
 #include "console.h"
@@ -827,17 +828,16 @@ void handleItem(int itemID, const char* itemname, const char* sender, const char
     if (itemID == AP_ITEM_CHEESE) {
         if (completionGoal == 1) {
             cheeseCount += 1;
-            if (cheeseCount >= requiredCheese && !hasVictory) {
-                ReachedGoal();
+            if (cheeseCount >= requiredCheese 
+                    && g_Vars.stagenum == STAGE_CITRAINING 
+                    && !hasVictory) {
                 hasVictory = true;
-
-                if (g_Vars.stagenum != STAGE_CREDITS) {
-                    g_MissionConfig.stagenum = STAGE_CREDITS;
-                    titleSetNextStage(g_MissionConfig.stagenum);
-                    lvSetDifficulty(g_MissionConfig.difficulty);
-                    titleSetNextMode(TITLEMODE_SKIP);
-                    mainChangeToStage(g_MissionConfig.stagenum);
-                }
+                g_MissionConfig.stagenum = STAGE_CREDITS;
+                titleSetNextStage(g_MissionConfig.stagenum);
+                lvSetDifficulty(g_MissionConfig.difficulty);
+                titleSetNextMode(TITLEMODE_SKIP);
+                mainChangeToStage(g_MissionConfig.stagenum);
+                viBlack(true);
             }
         }
         return;

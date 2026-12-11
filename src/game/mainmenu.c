@@ -61,6 +61,8 @@ extern int requiredMissionStars;
 extern int cheeseCount;
 extern int requiredCheese;
 
+extern bool hasVictory;
+
 u8 g_InventoryWeapon;
 
 struct menudialogdef g_2PMissionControlStyleMenuDialog;
@@ -5101,6 +5103,15 @@ MenuDialogHandlerResult menudialogMainMenu(s32 operation, struct menudialogdef *
 	switch (operation) {
 	case MENUOP_OPEN:
 		g_Menus[g_MpPlayerNum].main.unke2c = 0;
+		if (completionGoal == 1 && cheeseCount >= requiredCheese && !hasVictory) {
+			hasVictory = true;
+			g_MissionConfig.stagenum = STAGE_CREDITS;
+			titleSetNextStage(g_MissionConfig.stagenum);
+			lvSetDifficulty(g_MissionConfig.difficulty);
+			titleSetNextMode(TITLEMODE_SKIP);
+			mainChangeToStage(g_MissionConfig.stagenum);
+			viBlack(true);
+		}
 		break;
 	case MENUOP_TICK:
 		if (g_Menus[g_MpPlayerNum].curdialog &&
