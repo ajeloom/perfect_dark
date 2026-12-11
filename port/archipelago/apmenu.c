@@ -1140,11 +1140,17 @@ MenuItemHandlerResult menuhandlerConnect(s32 operation, struct menuitem *item, u
 {
 	switch (operation) {
 	case MENUOP_SET:
-		if (!IsConnected()) {
-			ConnectAP();
+		if (IsConnecting()) {
+			// Cancel connection
+			DisconnectAP(false);
 		}
 		else {
-			DisconnectAP(false);
+			if (!IsConnected()) {
+				ConnectAP();
+			}
+			else {
+				DisconnectAP(false);
+			}
 		}
 		break;
 	}
@@ -1162,17 +1168,14 @@ MenuDialogHandlerResult menudialogUpdateConnect(s32 operation, struct menudialog
 	switch (operation) {
 	case MENUOP_TICK:
 		if (IsConnecting()) {
-			connectItem->type = MENUITEMTYPE_LABEL;
-
-			connectItem->param2 = (uintptr_t)"Connecting...\n";
+			SetStatus("Connecting...\n");
+			connectItem->param2 = (uintptr_t)"Cancel connection\n";
 
 			serverAddressItem->type = MENUITEMTYPE_LABEL;
 			slotNameItem->type = MENUITEMTYPE_LABEL;
 			passwordItem->type = MENUITEMTYPE_LABEL;
 		}
 		else {
-			connectItem->type = MENUITEMTYPE_SELECTABLE;
-
 			if (IsConnected()) {
 				connectItem->param2 = (uintptr_t)"Disconnect\n";
 

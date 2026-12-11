@@ -25,6 +25,7 @@ char *GetServerAddress();
 char *GetSlotName();
 char *GetPassword();
 char *GetStatus();
+void SetStatus(char *value);
 char *apGetVersion();
 void PrintCommands();
 void ConnectAP();

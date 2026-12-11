@@ -2257,6 +2257,11 @@ char *GetStatus()
     return status;
 }
 
+void SetStatus(char *value)
+{
+    sprintf(status, "%s", value);
+}
+
 char *apGetVersion()
 {
     return clientVersion;

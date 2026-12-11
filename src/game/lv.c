@@ -3041,7 +3041,8 @@ Gfx *renderAPStatus(Gfx *gdl)
 
 	u8 a = 200;
 	u32 color;
-	if (strcmp(GetStatus(), "Not connected\n") == 0) {
+	if ((strcmp(GetStatus(), "Not connected\n") == 0)
+			|| (strcmp(GetStatus(), "Connecting...\n") == 0)) {
 		color = 0xff000000 | a;
 	}
 	else if (strcmp(GetStatus(), "Connected\n") == 0) {
@@ -3052,6 +3053,10 @@ Gfx *renderAPStatus(Gfx *gdl)
 
 	if (g_CharsNumeric && g_FontNumeric) {
 		sprintf(buffer, "%s", GetStatus());
+
+		if (strcmp(buffer, "Connecting...\n") == 0) {
+			sprintf(buffer, "Not Connected\n");
+		}
 
 		gSPSetExtraGeometryModeEXT(gdl++, g_HudAlignModeL);
 
