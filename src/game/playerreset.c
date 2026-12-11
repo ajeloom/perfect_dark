@@ -26,6 +26,8 @@
 
 extern int weaponProgressionType;
 
+extern int randomEnemyWeapons;
+
 void playerInitEyespy(void)
 {
 	struct prop *prop;
@@ -373,6 +375,18 @@ void playerReset(void)
 			&& !g_Vars.normmplayerisrunning
 			&& g_Vars.stagenum != STAGE_CITRAINING) {
 		invGetProgressiveWeapons();
+	}
+
+	// Get extra ammo for normal weapon progression
+	if (weaponProgressionType == WEAPONPROG_DISABLED 
+			&& randomEnemyWeapons
+			&& !g_Vars.normmplayerisrunning
+			&& g_Vars.stagenum != STAGE_CITRAINING) {
+		bgunSetAmmoQuantity(AMMOTYPE_PISTOL, 600);
+		bgunSetAmmoQuantity(AMMOTYPE_SMG, 600);
+		bgunSetAmmoQuantity(AMMOTYPE_CROSSBOW, 69);
+		bgunSetAmmoQuantity(AMMOTYPE_RIFLE, 300);
+		bgunSetAmmoQuantity(AMMOTYPE_SHOTGUN, 80);
 	}
 
 	if (!hasdefaultweapon) {
