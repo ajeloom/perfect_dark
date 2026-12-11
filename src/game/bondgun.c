@@ -12345,7 +12345,8 @@ void bgunGiveAmmoForProgressiveWeapons(void)
 {
 	s32 i;
 
-	if (weaponProgressionType == WEAPONPROG_VANILLA_ALLGUNS
+	if (weaponProgressionType == WEAPONPROG_DISABLED
+			|| weaponProgressionType == WEAPONPROG_VANILLA_ALLGUNS
 			|| weaponProgressionType == WEAPONPROG_ALLGUNS
 			|| weaponProgressionType == WEAPONPROG_TYPES) {
 		for (i = 0; i < ARRAYCOUNT(g_AmmoTypes); i++) {
