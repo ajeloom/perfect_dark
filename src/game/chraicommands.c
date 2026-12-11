@@ -2358,8 +2358,19 @@ bool aiGiveObjectToChr(void)
 											|| (g_Vars.stagenum == STAGE_ATTACKSHIP 
 												&& weapon->weaponnum == WEAPON_AR34));
 
+				// Allow some guns to be given without being 
+				// unlocked in Prog. Weapon and One Gun
+				if (weaponProgressionType == WEAPONPROG_ALLGUNS
+						|| weaponProgressionType == WEAPONPROG_ONEGUN) {
+					hasStageAndWeapon = ((g_Vars.stagenum == STAGE_AIRFORCEONE 
+												&& weapon->weaponnum == WEAPON_LAPTOPGUN)
+											|| (g_Vars.stagenum == STAGE_CRASHSITE 
+												&& weapon->weaponnum == WEAPON_PROXIMITYMINE)
+											|| (g_Vars.stagenum == STAGE_ATTACKSHIP 
+												&& weapon->weaponnum == WEAPON_AR34));
+				}
+
 				// Don't give these weapons if it is not unlocked 
-				// or it is Progressive One Gun or Progressive Types
 				if (hasStageAndWeapon
 						&& unlockedWeapons[weapon->weaponnum] == 0) {
 					g_Vars.aioffset += 4;
