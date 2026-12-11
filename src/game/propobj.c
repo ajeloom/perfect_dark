@@ -17741,13 +17741,14 @@ s32 propPickupByPlayer(struct prop *prop, bool showhudmsg)
 					count = invGiveWeaponsByProp(prop);
 					given = true;
 				}
-				else if (weapon->weaponnum == WEAPON_LAPTOPGUN
+				else if (weaponProgressionType == WEAPONPROG_ONEGUN
+						&& weapon->weaponnum == WEAPON_LAPTOPGUN
 						&& (progressiveWeaponNumbers[progressiveWeapon] == WEAPON_TIMEDMINE
 						|| progressiveWeaponNumbers[progressiveWeapon] == WEAPON_PROXIMITYMINE
 						|| progressiveWeaponNumbers[progressiveWeapon] == WEAPON_GRENADE
 						|| progressiveWeaponNumbers[progressiveWeapon] == WEAPON_REMOTEMINE
 						|| progressiveWeaponNumbers[progressiveWeapon] == WEAPON_NBOMB)) {
-					// Give Laptop Gun if on anything that is not Mines, Grenade, and N-Bomb
+					// Allow Laptop Gun in your inventory if on Mines, Grenade, and N-Bomb
 					count = invGiveWeaponsByProp(prop);
 					given = true;
 				}
@@ -18205,12 +18206,43 @@ s32 objTestForPickup(struct prop *prop)
 				struct weaponobj *weapon = (struct weaponobj *) prop->obj;
 				if (weaponProgressionType == WEAPONPROG_ALLGUNS
 						|| weaponProgressionType == WEAPONPROG_ONEGUN) {
-							
+					// Allow certain weapons to be picked up without being unlocked
 					if (unlockedWeapons[weapon->weaponnum] == 0
 							&& weapon->weaponnum != WEAPON_RCP120
+							&& weapon->weaponnum != WEAPON_K7AVENGER
+							&& weapon->weaponnum != WEAPON_FARSIGHT
 							&& weapon->weaponnum != WEAPON_TIMEDMINE
-							&& weapon->weaponnum != WEAPON_REMOTEMINE
-							&& weapon->weaponnum != WEAPON_K7AVENGER) {
+							&& weapon->weaponnum != WEAPON_REMOTEMINE) {
+						return TICKOP_NONE;
+					}
+
+					if (weapon->weaponnum == WEAPON_RCP120 
+							&& g_Vars.stagenum != STAGE_DEFENSE
+							&& unlockedWeapons[weapon->weaponnum] == 0) {
+						return TICKOP_NONE;
+					}
+
+					if (weapon->weaponnum == WEAPON_K7AVENGER 
+							&& g_Vars.stagenum != STAGE_INVESTIGATION
+							&& unlockedWeapons[weapon->weaponnum] == 0) {
+						return TICKOP_NONE;
+					}
+
+					if (weapon->weaponnum == WEAPON_FARSIGHT 
+							&& g_Vars.stagenum != STAGE_DEEPSEA
+							&& unlockedWeapons[weapon->weaponnum] == 0) {
+						return TICKOP_NONE;
+					}
+
+					if (weapon->weaponnum == WEAPON_TIMEDMINE 
+							&& g_Vars.stagenum != STAGE_AIRFORCEONE
+							&& unlockedWeapons[weapon->weaponnum] == 0) {
+						return TICKOP_NONE;
+					}
+
+					if (weapon->weaponnum == WEAPON_REMOTEMINE 
+							&& g_Vars.stagenum != STAGE_CHICAGO
+							&& unlockedWeapons[weapon->weaponnum] == 0) {
 						return TICKOP_NONE;
 					}
 				}
