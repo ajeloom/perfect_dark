@@ -94,7 +94,6 @@ int areCheatsInItemPool = -1;
 int hasNPCs;
 extern u32 unlockedCharacters[6];
 
-int hasMPUnlocks;
 int hasAlternateExits;
 int hasPickupsanity;
 int hasGlassanity;
@@ -1747,211 +1746,209 @@ bool Initialize() {
 
         SaveLoginInfo();
 
-        if (data.contains("options")) {
-            if (data.at("options").contains("goal")) {
-                completionGoal = data.at("options").at("goal");
-            }
+        // Get slot data
+        if (data.contains("goal")) {
+            completionGoal = data.at("goal");
+        }
 
-            if (data.at("options").contains("skedar_ruins_requirements")) {
-                skedarRequirements = data.at("options").at("skedar_ruins_requirements");
-            }
+        if (data.contains("skedar_ruins_requirements")) {
+            skedarRequirements = data.at("skedar_ruins_requirements");
+        }
 
-            if (data.at("options").contains("required_cheese")) {
-                cheeseCount = 0;
-                requiredCheese = data.at("options").at("required_cheese");
-            }
+        if (data.contains("required_cheese")) {
+            cheeseCount = 0;
+            requiredCheese = data.at("required_cheese");
+        }
 
-            if (data.at("options").contains("mission_logic")) {
-                missionLogic = data.at("options").at("mission_logic");
-            }
+        if (data.contains("mission_logic")) {
+            missionLogic = data.at("mission_logic");
+        }
 
-            if (data.at("options").contains("agent")) {
-                hasAgent = data.at("options").at("agent");
-            }
+        hasAgent = 0;
+        hasSpecialAgent = 0;
+        hasPerfectAgent = 0;
 
-            if (data.at("options").contains("special_agent")) {
-                hasSpecialAgent = data.at("options").at("special_agent");
-            }
-
-            if (data.at("options").contains("perfect_agent")) {
-                hasPerfectAgent = data.at("options").at("perfect_agent");
-            }
-
-            missionStars = 0;
-            requiredMissionStars = 0;
-            
-            if (data.at("options").contains("total_required_missions")) {
-                if (completionGoal == 0 && (skedarRequirements == 1 || skedarRequirements == 3)) {
-                    requiredMissionStars = data.at("options").at("total_required_missions");
+        if (data.contains("difficulties")) {
+            for (const auto& difficulty : data.at("difficulties")) {
+                std::string name = difficulty.get<std::string>();
+                if (name == "Agent") {
+                    hasAgent = 1;
+                }
+                else if (name == "Special Agent") {
+                    hasSpecialAgent = 1;
+                }
+                else if (name == "Perfect Agent") {
+                    hasPerfectAgent = 1;
                 }
             }
+        }
 
-            if (data.at("options").contains("mission_unlock_item")) {
-                missionsInItemPool = data.at("options").at("mission_unlock_item");
+        missionStars = 0;
+        requiredMissionStars = 0;
+        
+        if (data.contains("required_mission_stars")) {
+            if (completionGoal == 0 && (skedarRequirements == 1 || skedarRequirements == 3)) {
+                requiredMissionStars = data.at("required_mission_stars");
             }
+        }
 
-            if (data.at("options").contains("weapon_progression")) {
-                progressiveWeapon = 0;
-                progressivePistol = 0;
-                progressiveSMG = 0;
-                progressiveRifle = 0;
-                progressiveExplosive = 0;
-                progressiveOtherWeapon = 0;
-                weaponProgressionType = data.at("options").at("weapon_progression");
+        if (data.contains("mission_unlock_item")) {
+            missionsInItemPool = data.at("mission_unlock_item");
+        }
+
+        if (data.contains("weapon_progression")) {
+            progressiveWeapon = 0;
+            progressivePistol = 0;
+            progressiveSMG = 0;
+            progressiveRifle = 0;
+            progressiveExplosive = 0;
+            progressiveOtherWeapon = 0;
+            weaponProgressionType = data.at("weapon_progression");
+        }
+
+        if (data.contains("prog_weapons_in_challenges")) {
+            allowProgWeaponInChallenges = data.at("prog_weapons_in_challenges");
+        }
+
+        if (data.contains("master_key")) {
+            hasMasterKey = data.at("master_key");
+        }
+
+        if (data.contains("challenges")) {
+            hasChallenges = data.at("challenges");
+        }
+
+        challengeStars = 0;
+        requiredChallengeStars = 0;
+
+        if (data.contains("required_challenge_stars")) {
+            if (completionGoal == 0 && (skedarRequirements == 2 || skedarRequirements == 3)) {
+                requiredChallengeStars = data.at("required_challenge_stars");
             }
+        }
 
-            if (data.at("options").contains("allow_progressive_weapon_in_challenges")) {
-                allowProgWeaponInChallenges = data.at("options").at("allow_progressive_weapon_in_challenges");
-            }
+        if (data.contains("challenge_logic")) {
+            challengeLogic = data.at("challenge_logic");
+        }
 
-            if (data.at("options").contains("master_key")) {
-                hasMasterKey = data.at("options").at("master_key");
-            }
+        if (data.contains("challenge_unlock_item")) {
+            challengesInItemPool = data.at("challenge_unlock_item");
+        }
 
-            if (data.at("options").contains("challenges")) {
-                hasChallenges = data.at("options").at("challenges");
+        if (data.contains("shorter_challenges")) {
+            shorterChallenges = data.at("shorter_challenges");
+        }
 
-                if (completionGoal == 0 && skedarRequirements >= 2) {
-                    hasChallenges = 1;
+        if (data.contains("weapon_training")) {
+            hasWeaponTraining = data.at("weapon_training");
+        }
+
+        if (data.contains("device_training")) {
+            hasDeviceTraining = data.at("device_training");
+        }
+
+        if (data.contains("holotraining")) {
+            hasHolotraining = data.at("holotraining");
+        }
+
+        if (data.contains("completion_cheats")) {
+            hasCompletionCheats = data.at("completion_cheats");
+        }
+
+        if (data.contains("timed_cheats")) {
+            hasTimedCheats = data.at("timed_cheats");
+        }
+
+        if (data.contains("weapon_cheats")) {
+            hasWeaponCheats = data.at("weapon_cheats");
+        }
+
+        if (data.contains("include_cheats_in_pool")) {
+            areCheatsInItemPool = data.at("include_cheats_in_pool");
+        }
+
+        if (data.contains("npcs")) {
+            hasNPCs = data.at("npcs");
+
+            if (hasNPCs == 0) {
+                for (int i = 0; i < 6; i++) {
+                    unlockedCharacters[i] = 1;
                 }
             }
+        }
 
-            challengeStars = 0;
-            requiredChallengeStars = 0;
+        if (data.contains("alternate_exits")) {
+            hasAlternateExits = data.at("alternate_exits");
+        }
 
-            if (data.at("options").contains("total_required_challenges")) {
-                if (completionGoal == 0 && (skedarRequirements == 2 || skedarRequirements == 3)) {
-                    requiredChallengeStars = data.at("options").at("total_required_challenges");
-                }
+        if (data.contains("pickupsanity")) {
+            hasPickupsanity = data.at("pickupsanity");
+        }
+
+        if (data.contains("glassanity")) {
+            hasGlassanity = data.at("glassanity");
+        }
+
+        if (data.contains("random_music")) {
+            randomMusic = data.at("random_music");
+        }
+
+        if (data.contains("random_heads")) {
+            randomEnemyHeads = data.at("random_heads");
+        }
+
+        if (data.contains("random_bodies")) {
+            randomEnemyBodies = data.at("random_bodies");
+        }
+
+        if (data.contains("random_enemy_weapons")) {
+            randomEnemyWeapons = data.at("random_enemy_weapons");
+        }
+
+        if (data.contains("random_buddy_weapons")) {
+            randomBuddyWeapons = data.at("random_buddy_weapons");
+        }
+
+        if (data.contains("random_challenge_stages")) {
+            randomChallengeStages = data.at("random_challenge_stages");
+        }
+
+        if (data.contains("disable_blur")) {
+            disableBlur = data.at("disable_blur");
+        }
+
+        if (data.contains("deathlink")) {
+            deathLink = data.at("deathlink");
+        }
+
+        // Reset the completed locations
+        for (const auto& location : locationNames) {
+            completedLocations[location.first] = 0;
+        }
+
+        // Set completed locations
+        std::set<int64_t> locations = ap->get_checked_locations();
+        for (const auto& location : locations) {
+            if (location >= 247 && location < 310) {
+                int missionIndex = (location - 247) / 3;
+                int difficulty = (location - 247) % 3;
+
+                completedMissions[missionIndex][difficulty] = 1;
+                updateMissionStars();
+            }
+            else if (location >= 310 && location < 340) {
+                completedChallenges[location - 310] = 1;
+                updateChallengeStars();
+            }
+            else if (location >= 340 && location < 439) {
+                int weaponIndex = (location - 340) / 3;
+                int difficulty = (location - 340) % 3;
+
+                completedTrainingMedals[weaponIndex][difficulty] = 1;
             }
 
-            if (data.at("options").contains("challenge_logic")) {
-                challengeLogic = data.at("options").at("challenge_logic");
-            }
-
-            if (data.at("options").contains("challenge_unlock_item")) {
-                challengesInItemPool = data.at("options").at("challenge_unlock_item");
-            }
-
-            if (data.at("options").contains("shorter_challenges")) {
-                shorterChallenges = data.at("options").at("shorter_challenges");
-            }
-
-            if (data.at("options").contains("weapon_training")) {
-                hasWeaponTraining = data.at("options").at("weapon_training");
-            }
-
-            if (data.at("options").contains("device_training")) {
-                hasDeviceTraining = data.at("options").at("device_training");
-            }
-
-            if (data.at("options").contains("holotraining")) {
-                hasHolotraining = data.at("options").at("holotraining");
-            }
-
-            if (data.at("options").contains("completion_cheats")) {
-                hasCompletionCheats = data.at("options").at("completion_cheats");
-            }
-
-            if (data.at("options").contains("timed_cheats")) {
-                hasTimedCheats = data.at("options").at("timed_cheats");
-            }
-
-            if (data.at("options").contains("weapon_cheats")) {
-                hasWeaponCheats = data.at("options").at("weapon_cheats");
-            }
-
-            if (data.at("options").contains("include_cheats_in_pool")) {
-                areCheatsInItemPool = data.at("options").at("include_cheats_in_pool");
-            }
-
-            if (data.at("options").contains("npcs")) {
-                hasNPCs = data.at("options").at("npcs");
-
-                if (hasNPCs == 0) {
-                    for (int i = 0; i < 6; i++) {
-                        unlockedCharacters[i] = 1;
-                    }
-                }
-            }
-
-            if (data.at("options").contains("multiplayer_unlocks")) {
-                hasMPUnlocks = data.at("options").at("multiplayer_unlocks");
-            }
-
-            if (data.at("options").contains("alternate_exits")) {
-                hasAlternateExits = data.at("options").at("alternate_exits");
-            }
-
-            if (data.at("options").contains("pickupsanity")) {
-                hasPickupsanity = data.at("options").at("pickupsanity");
-            }
-
-            if (data.at("options").contains("glassanity")) {
-                hasGlassanity = data.at("options").at("glassanity");
-            }
-
-            if (data.at("options").contains("random_music")) {
-                randomMusic = data.at("options").at("random_music");
-            }
-
-            if (data.at("options").contains("random_heads")) {
-                randomEnemyHeads = data.at("options").at("random_heads");
-            }
-
-            if (data.at("options").contains("random_bodies")) {
-                randomEnemyBodies = data.at("options").at("random_bodies");
-            }
-
-            if (data.at("options").contains("random_enemy_weapons")) {
-                randomEnemyWeapons = data.at("options").at("random_enemy_weapons");
-            }
-
-            if (data.at("options").contains("random_buddy_weapons")) {
-                randomBuddyWeapons = data.at("options").at("random_buddy_weapons");
-            }
-
-            if (data.at("options").contains("random_challenge_stages")) {
-                randomChallengeStages = data.at("options").at("random_challenge_stages");
-            }
-
-            if (data.at("options").contains("blur")) {
-                disableBlur = data.at("options").at("blur");
-            }
-
-            if (data.at("options").contains("deathlink")) {
-                deathLink = data.at("options").at("deathlink");
-            }
-
-            // Reset the completed locations
-            for (const auto& location : locationNames) {
-                completedLocations[location.first] = 0;
-            }
-
-            // Set completed locations
-            std::set<int64_t> locations = ap->get_checked_locations();
-            for (const auto& location : locations) {
-                if (location >= 247 && location < 310) {
-                    int missionIndex = (location - 247) / 3;
-                    int difficulty = (location - 247) % 3;
-
-                    completedMissions[missionIndex][difficulty] = 1;
-                    updateMissionStars();
-                }
-                else if (location >= 310 && location < 340) {
-                    completedChallenges[location - 310] = 1;
-                    updateChallengeStars();
-                }
-                else if (location >= 340 && location < 439) {
-                    int weaponIndex = (location - 340) / 3;
-                    int difficulty = (location - 340) % 3;
-
-                    completedTrainingMedals[weaponIndex][difficulty] = 1;
-                }
-
-                completedLocations[location] = 1;
-            }
-		}
+            completedLocations[location] = 1;
+        }
 
         if (deathLink == 1) {
             ap->ConnectUpdate(false, 0b111, true, {"AP", "DeathLink"});

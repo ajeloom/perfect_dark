@@ -153,7 +153,6 @@ extern int hasTimedCheats;
 extern int hasWeaponCheats;
 
 extern int hasNPCs;
-extern int hasMPUnlocks;
 extern int hasAlternateExits;
 extern int hasPickupsanity;
 extern int hasGlassanity;
@@ -573,7 +572,7 @@ void collectClassicWeaponCheatItem(u8 weaponIndex)
 void collectMPFeatureItem(u32 mpFeature)
 {
     uint64_t location = mpFeature + AP_MPFEATURE_OFFSET;
-	if (hasMPUnlocks == 1) {
+	if (hasChallenges == 1) {
 		InternalCollectAPItem(location);
 	}
 }

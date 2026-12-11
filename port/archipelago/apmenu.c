@@ -90,7 +90,6 @@ extern int hasCompletionCheats;
 extern int hasTimedCheats;
 extern int hasWeaponCheats;
 extern int hasNPCs;
-extern int hasMPUnlocks;
 extern int hasAlternateExits;
 extern int hasPickupsanity;
 extern int hasGlassanity;
@@ -1373,9 +1372,6 @@ const char *GetOption(struct menuitem *item)
 			option = hasNPCs;
 			break;
 		case 19:
-			option = hasMPUnlocks;
-			break;
-		case 20:
 			switch (hasAlternateExits) {
 				case 0:
 					return "Disabled ";
@@ -1384,13 +1380,13 @@ const char *GetOption(struct menuitem *item)
 				case 2:
 					return "All " ;
 			}
-		case 21:
+		case 20:
 			option = hasPickupsanity;
 			break;
-		case 22:
+		case 21:
 			option = hasGlassanity;
 			break;
-		case 23:
+		case 22:
 			option = deathLink;
 			break;
 	}
@@ -1559,7 +1555,7 @@ struct menuitem g_GameOptionsMenuItems[] = {
 		MENUITEMTYPE_SELECTABLE,
 		19,
 		MENUITEMFLAG_LITERAL_TEXT,
-		(uintptr_t)"MP Unlocks:\n",
+		(uintptr_t)"Alternate Exits:\n",
 		(uintptr_t)&GetOption,
 		NULL,
 	},
@@ -1567,7 +1563,7 @@ struct menuitem g_GameOptionsMenuItems[] = {
 		MENUITEMTYPE_SELECTABLE,
 		20,
 		MENUITEMFLAG_LITERAL_TEXT,
-		(uintptr_t)"Alternate Exits:\n",
+		(uintptr_t)"Pickupsanity:\n",
 		(uintptr_t)&GetOption,
 		NULL,
 	},
@@ -1575,21 +1571,13 @@ struct menuitem g_GameOptionsMenuItems[] = {
 		MENUITEMTYPE_SELECTABLE,
 		21,
 		MENUITEMFLAG_LITERAL_TEXT,
-		(uintptr_t)"Pickupsanity:\n",
-		(uintptr_t)&GetOption,
-		NULL,
-	},
-	{
-		MENUITEMTYPE_SELECTABLE,
-		22,
-		MENUITEMFLAG_LITERAL_TEXT,
 		(uintptr_t)"Glassanity:\n",
 		(uintptr_t)&GetOption,
 		NULL,
 	},
 	{
 		MENUITEMTYPE_SELECTABLE,
-		23,
+		22,
 		MENUITEMFLAG_LITERAL_TEXT,
 		(uintptr_t)"Death Link:\n",
 		(uintptr_t)&GetOption,
