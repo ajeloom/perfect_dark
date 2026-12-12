@@ -78,6 +78,7 @@ extern int progressiveWeapon;
 extern int weaponProgressionType;
 extern int progressiveWeaponNumbers[43];
 extern int allowProgWeaponInChallenges;
+extern int hasGlassanity;
 
 #if VERSION >= VERSION_PAL_BETA
 struct sndstate *g_CasingAudioHandles[2];
@@ -12058,16 +12059,7 @@ void bgunTickGameplay(bool triggeron)
 		// Give infinite ammo for one gun weapon progression on certain weapons
 		if (weaponProgressionType == WEAPONPROG_ONEGUN 
 				&& g_Vars.stagenum != STAGE_CITRAINING
-				&& !g_Vars.normmplayerisrunning
-				&& (progressiveWeaponNumbers[progressiveWeapon] == WEAPON_COMBATKNIFE
-				|| progressiveWeaponNumbers[progressiveWeapon] == WEAPON_TIMEDMINE
-				|| progressiveWeaponNumbers[progressiveWeapon] == WEAPON_PROXIMITYMINE
-				|| progressiveWeaponNumbers[progressiveWeapon] == WEAPON_GRENADE
-				|| progressiveWeaponNumbers[progressiveWeapon] == WEAPON_SLAYER
-				|| progressiveWeaponNumbers[progressiveWeapon] == WEAPON_REMOTEMINE
-				|| progressiveWeaponNumbers[progressiveWeapon] == WEAPON_NBOMB
-				|| progressiveWeaponNumbers[progressiveWeapon] == WEAPON_ROCKETLAUNCHER
-				|| progressiveWeaponNumbers[progressiveWeapon] == WEAPON_DEVASTATOR)) {
+				&& !g_Vars.normmplayerisrunning) {
 			bgunGiveAmmoForProgressiveWeapons();
 		}
 	}
@@ -12417,11 +12409,25 @@ void bgunGiveAmmoForProgressiveWeapons(void)
 			return;
 		}
 
+		// Give ammo for explosives needed to destroy glass
+		if (hasGlassanity) {
+			if (invHasSingleWeaponExcAllGuns(WEAPON_ROCKETLAUNCHER)
+					|| invHasSingleWeaponExcAllGuns(WEAPON_SLAYER)) {
+				bgunSetAmmoQuantity(AMMOTYPE_ROCKET, g_AmmoTypes[AMMOTYPE_ROCKET].capacity);
+			}
+			else if (g_Vars.stagenum != STAGE_AIRFORCEONE
+					&& invHasSingleWeaponExcAllGuns(WEAPON_TIMEDMINE)) {
+				bgunSetAmmoQuantity(AMMOTYPE_TIMED_MINE, g_AmmoTypes[AMMOTYPE_TIMED_MINE].capacity);
+			}
+		}
+
+		// Don't give infinite remote mines so the objective can be completed
 		if (progressiveWeaponNumbers[progressiveWeapon] == WEAPON_REMOTEMINE
 				&& g_Vars.stagenum == STAGE_CHICAGO) {
 				return;
 		}
 
+		// Don't give infinite timed mines so the objective can be completed
 		if (progressiveWeaponNumbers[progressiveWeapon] == WEAPON_TIMEDMINE
 				&& g_Vars.stagenum == STAGE_AIRFORCEONE) {
 				return;
@@ -12431,19 +12437,8 @@ void bgunGiveAmmoForProgressiveWeapons(void)
 		s32 priammotype = bgunGetAmmoTypeForWeapon(progressiveWeaponNumbers[progressiveWeapon], FUNC_PRIMARY);
 		s32 secammotype = bgunGetAmmoTypeForWeapon(progressiveWeaponNumbers[progressiveWeapon], FUNC_SECONDARY);
 
-		if (priammotype == AMMOTYPE_CROSSBOW
-				|| priammotype == AMMOTYPE_SHOTGUN
-				|| priammotype == AMMOTYPE_REAPER
-				|| priammotype == AMMOTYPE_SEDATIVE
-				|| g_Vars.stagenum == STAGE_PELAGIC
-				|| g_Vars.stagenum == STAGE_ATTACKSHIP) {
-			bgunSetAmmoQuantity(priammotype, g_AmmoTypes[priammotype].capacity);
-			bgunSetAmmoQuantity(secammotype, g_AmmoTypes[secammotype].capacity);
-		}
-		else {
-			bgunSetAmmoQuantity(priammotype, g_AmmoTypes[priammotype].capacity * 0.75);
-			bgunSetAmmoQuantity(secammotype, g_AmmoTypes[secammotype].capacity * 0.75);
-		}
+		bgunSetAmmoQuantity(priammotype, g_AmmoTypes[priammotype].capacity / 2);
+		bgunSetAmmoQuantity(secammotype, g_AmmoTypes[secammotype].capacity / 2);
 	}
 }
 
