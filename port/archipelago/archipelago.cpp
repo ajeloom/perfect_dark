@@ -28,7 +28,7 @@ APClient* ap;
 
 #define VERSION_TUPLE {0, 6, 7}
 
-char* clientVersion = "0.7.0";
+char* clientVersion = "0.8.0";
 
 extern bool showConsole;
 HANDLE inputThread = NULL;
