@@ -857,7 +857,8 @@ void handleItem(int itemID, const char* itemname, const char* sender, const char
     }
 
     // Character
-    if (itemID >= AP_ITEM_CHARACTER_START) {
+    if (itemID >= AP_ITEM_CHARACTER_START
+            && itemID < AP_ITEM_AMMO_REFILL) {
         unlockedCharacters[itemID - AP_ITEM_CHARACTER_START] = 1;
         return;
     }
@@ -948,7 +949,8 @@ void handleItem(int itemID, const char* itemname, const char* sender, const char
     }
 
     // Give mission on every difficulty set
-    if (itemID >= AP_ITEM_DEFECTION) {
+    if (itemID >= AP_ITEM_DEFECTION
+            && itemID < AP_ITEM_DK_TRAP) {
         u8 missionIndex = itemID - AP_ITEM_DEFECTION;
 
         if (hasAgent) {
@@ -960,16 +962,6 @@ void handleItem(int itemID, const char* itemname, const char* sender, const char
         }
 
         if (hasPerfectAgent) {
-            unlockedMissions[missionIndex][2] = 1;
-        }
-
-        // Give Skedar Ruins on all difficulties if no difficulty is set
-        if (itemID == AP_ITEM_SKEDARRUINS
-                && !hasAgent
-                && !hasSpecialAgent
-                && !hasPerfectAgent) {
-            unlockedMissions[missionIndex][0] = 1;
-            unlockedMissions[missionIndex][1] = 1;
             unlockedMissions[missionIndex][2] = 1;
         }
 
