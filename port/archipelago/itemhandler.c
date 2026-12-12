@@ -182,6 +182,8 @@ extern s32 skedarTrapTime;
 extern s32 nbombTrapTime;
 extern s32 cloakTrapTime;
 
+extern s8 trapSlots[9];
+
 int ammoRefills = 0;
 int shieldRefills = 0;
 int healthRefills = 0;
@@ -481,6 +483,11 @@ void resetAP(int restartGame)
         nbombTrapTime = 0;
         cloakTrapTime = 0;
     }
+
+    // Reset trap slots
+    for (s32 i = 0; i < ARRAYCOUNT(trapSlots); i++) {
+		trapSlots[i] = -1;
+	}
 
     if (restartGame) {
         titleSetNextStage(STAGE_CITRAINING);

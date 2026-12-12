@@ -2411,7 +2411,8 @@ void lvTick(void)
 			|| enemyRocketsTrap
 			|| perfectDarknessTrap
 			|| fastAnimationsTrap
-			|| skedarTrap) {
+			|| skedarTrap
+			|| cloakTrap) {
 		updateTrapSlots();
 	}
 
@@ -2863,33 +2864,6 @@ Gfx *renderTrapHud(Gfx *gdl, u8 trapName, s32 trapTime)
 			break;
 	}
 
-	if (trapName == TRAP_SKEDAR) {
-		s32 x = 2;
-		s32 y = 12 + (10 * findTrapSlot(trapName));
-
-		if (videoGetDisplayFPS()) {
-			y += 10;
-		}
-
-		const u8 a = 200;
-		u32 color = 0xff000000 | a;
-		char buffer[64];
-
-		if (g_CharsNumeric && g_FontNumeric) {
-			sprintf(buffer, "%s: %d\n", name, skedarTrap);
-
-			gSPSetExtraGeometryModeEXT(gdl++, g_HudAlignModeL);
-
-			gdl = text0f153628(gdl);
-			gdl = textRender(gdl, &x, &y, buffer, g_CharsHandelGothicXs, g_FontHandelGothicXs, color, 0x000000a0, viGetWidth(), viGetHeight(), 0, 0);
-			gdl = text0f153780(gdl);
-
-			gSPClearExtraGeometryModeEXT(gdl++, g_HudAlignModeL);
-		}
-
-		return gdl;
-	}
-
 	s32 mins = trapTime / TICKS(3600);
 	s32 secs60 = trapTime - mins * TICKS(3600);
 
@@ -2905,10 +2879,15 @@ Gfx *renderTrapHud(Gfx *gdl, u8 trapName, s32 trapTime)
 	char buffer[64];
 
 	if (g_CharsNumeric && g_FontNumeric) {
-		if (mins >= 1) {
-			sprintf(buffer, "%s: %02d:%02d:%02d\n", name, mins, secs60 / TICKS(60), (secs60 - (secs60 / TICKS(60)) * TICKS(60)) * 100 / TICKS(60));
-		} else {
-			sprintf(buffer, "%s: %02d:%02d\n", name, secs60 / TICKS(60), (secs60 - (secs60 / TICKS(60)) * TICKS(60)) * 100 / TICKS(60));
+		if (trapName == TRAP_SKEDAR) {
+			sprintf(buffer, "%s: %d\n", name, skedarTrap);
+		}
+		else {
+			if (mins >= 1) {
+				sprintf(buffer, "%s: %02d:%02d:%02d\n", name, mins, secs60 / TICKS(60), (secs60 - (secs60 / TICKS(60)) * TICKS(60)) * 100 / TICKS(60));
+			} else {
+				sprintf(buffer, "%s: %02d:%02d\n", name, secs60 / TICKS(60), (secs60 - (secs60 / TICKS(60)) * TICKS(60)) * 100 / TICKS(60));
+			}
 		}
 
 		gSPSetExtraGeometryModeEXT(gdl++, g_HudAlignModeL);
