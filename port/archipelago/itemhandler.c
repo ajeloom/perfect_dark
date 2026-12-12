@@ -439,6 +439,12 @@ void resetAP(int restartGame)
 		unlockedCharacters[i] = 0;
 	}
 
+    for (i = 0; i < ARRAYCOUNT(completedTrainingMedals); i++) {
+        for (j = 0; j < 3; j++) {
+            completedTrainingMedals[i][j] = 0;
+        }
+	}
+
     completionGoal = 0;
     skedarRequirements = 0;
     cheeseCount = 0;
