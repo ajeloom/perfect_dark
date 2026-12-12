@@ -154,6 +154,8 @@ u16 apTextSetTime = 0;
 
 extern int disableBlur;
 
+extern struct cutscene unlockedCutscenes[38];
+
 struct sndstate *g_MiscSfxAudioHandles[3];
 u32 var800aa5bc;
 s32 g_MiscSfxActiveTypes[3];
@@ -1825,7 +1827,7 @@ Gfx *lvRender(Gfx *gdl)
 	if (!g_Vars.autocutplaying && g_Vars.autocutgroupcur >= 0 && g_Vars.autocutgroupleft > 0) {
 		hudmsgRemoveAll();
 
-		g_Vars.autocutnum = g_Cutscenes[g_Vars.autocutgroupcur].scene;
+		g_Vars.autocutnum = unlockedCutscenes[g_Vars.autocutgroupcur].scene;
 
 #if VERSION < VERSION_NTSC_1_0
 		if (mainGetStageNum() != g_Cutscenes[g_Vars.autocutgroupcur].stage)
@@ -1842,10 +1844,10 @@ Gfx *lvRender(Gfx *gdl)
 			titleSetNextMode(TITLEMODE_SKIP);
 			g_MissionConfig.difficulty = DIFF_A;
 			lvSetDifficulty(DIFF_A);
-			g_MissionConfig.stageindex = g_Cutscenes[g_Vars.autocutgroupcur].mission;
-			g_MissionConfig.stagenum = g_Cutscenes[g_Vars.autocutgroupcur].stage;
-			titleSetNextStage(g_Cutscenes[g_Vars.autocutgroupcur].stage);
-			mainChangeToStage(g_Cutscenes[g_Vars.autocutgroupcur].stage);
+			g_MissionConfig.stageindex = unlockedCutscenes[g_Vars.autocutgroupcur].mission;
+			g_MissionConfig.stagenum = unlockedCutscenes[g_Vars.autocutgroupcur].stage;
+			titleSetNextStage(unlockedCutscenes[g_Vars.autocutgroupcur].stage);
+			mainChangeToStage(unlockedCutscenes[g_Vars.autocutgroupcur].stage);
 		}
 
 		g_Vars.autocutgroupleft--;
@@ -2546,7 +2548,10 @@ void lvTick(void)
 			&& unlockedCharacters[CHARACTER_CASSANDRA] == 0)
 			|| (g_Vars.stagenum == STAGE_SKEDARRUINS
 			&& unlockedCharacters[CHARACTER_ELVIS] == 0)) {
-		mainEndStage();
+		// Only end the stage if you are not viewing a cutscene from cinema
+		if (!g_Vars.autocutplaying && g_Vars.autocutnum == -1) {
+			mainEndStage();
+		}
 	}
 
 	// Delete Carrington if he is in Carrington Institute but is locked

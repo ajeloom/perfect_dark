@@ -4884,6 +4884,9 @@ u32 g_CutsceneCountsByMission[] = {
 #endif
 };
 
+u8 unlockedCutscenesNumbers[38];
+struct cutscene unlockedCutscenes[38];
+
 s32 getNumCompletedMissions(void)
 {
 	s32 s;
@@ -4909,10 +4912,415 @@ s32 getNumCompletedMissions(void)
 	return count;
 }
 
+s32 getTotalCompletedMissions(void)
+{
+	s32 i;
+	s32 j;
+	s32 count = 0;
+
+	for (i = 0; i < 17; i++) {
+		for (j = 0; j < 3; j++) {
+			if (completedMissions[i][j] == 1) {
+				count++;
+				break;
+			}
+		}
+	}
+
+	return count;
+}
+
+void updateCutsceneCount(void)
+{
+	s32 i;
+	s32 j;
+	u8 totalCompleted = getTotalCompletedMissions();
+	u8 count = 0;
+
+	for (i = 0; i < 17; i++) {
+		for (j = 0; j < 3; j++) {
+			if (completedMissions[i][j] == 1) {
+				switch (i) {
+					case SOLOSTAGEINDEX_DEFECTION:
+					case SOLOSTAGEINDEX_INVESTIGATION:
+					case SOLOSTAGEINDEX_EXTRACTION:
+					case SOLOSTAGEINDEX_VILLA:
+					case SOLOSTAGEINDEX_CHICAGO:
+					case SOLOSTAGEINDEX_INFILTRATION:
+					case SOLOSTAGEINDEX_RESCUE:
+					case SOLOSTAGEINDEX_AIRBASE:
+					case SOLOSTAGEINDEX_CRASHSITE:
+					case SOLOSTAGEINDEX_PELAGIC:
+					case SOLOSTAGEINDEX_DEFENSE:
+					case SOLOSTAGEINDEX_ATTACKSHIP:
+					case SOLOSTAGEINDEX_SKEDARRUINS:
+						count += 2;
+						break;
+					case SOLOSTAGEINDEX_G5BUILDING:
+					case SOLOSTAGEINDEX_ESCAPE:
+					case SOLOSTAGEINDEX_AIRFORCEONE:
+					case SOLOSTAGEINDEX_DEEPSEA:
+						count += 3;
+						break;
+				}
+				break;
+			}
+		}
+	}
+
+	g_CutsceneCountsByMission[totalCompleted] = count;
+	
+	return;
+}
+
 struct cutscenegroup {
 	u32 first_cutscene_index;
 	u16 name;
 };
+
+struct cutscenegroup unlockedGroups[11];
+
+struct cutscenegroup cutsceneGroups[] = {
+	{ /* 0*/  0, L_OPTIONS_436 }, // "Special"
+	{ /* 1*/ 99, L_OPTIONS_438 }, // "Mission 1 - dataDyne Central"
+	{ /* 2*/ 99, L_OPTIONS_439 },
+	{ /* 3*/ 99, L_OPTIONS_440 },
+	{ /* 4*/ 99, L_OPTIONS_441 },
+	{ /* 5*/ 99, L_OPTIONS_442 },
+	{ /* 6*/ 99, L_OPTIONS_443 },
+	{ /* 7*/ 99, L_OPTIONS_444 },
+	{ /* 8*/ 99, L_OPTIONS_445 },
+	{ /* 9*/ 99, L_OPTIONS_446 }, // "Mission 9 - Skedar Ruins"
+	{ /*10*/ 99, L_OPTIONS_447 }, // "Finale"
+};
+
+u8 getMissionGroup(u8 missionIndex)
+{
+	u8 group = 0;
+
+	switch (missionIndex) {
+		case SOLOSTAGEINDEX_DEFECTION:
+		case SOLOSTAGEINDEX_INVESTIGATION:
+		case SOLOSTAGEINDEX_EXTRACTION:
+			group = 1;
+			break;
+		case SOLOSTAGEINDEX_VILLA:
+			group = 2;
+			break;
+		case SOLOSTAGEINDEX_CHICAGO:
+		case SOLOSTAGEINDEX_G5BUILDING:
+			group = 3;
+			break;
+		case SOLOSTAGEINDEX_INFILTRATION:
+		case SOLOSTAGEINDEX_RESCUE:
+		case SOLOSTAGEINDEX_ESCAPE:
+			group = 4;
+			break;
+		case SOLOSTAGEINDEX_AIRBASE:
+		case SOLOSTAGEINDEX_AIRFORCEONE:
+		case SOLOSTAGEINDEX_CRASHSITE:
+			group = 5;
+			break;
+		case SOLOSTAGEINDEX_PELAGIC:
+		case SOLOSTAGEINDEX_DEEPSEA:
+			group = 6;
+			break;
+		case SOLOSTAGEINDEX_DEFENSE:
+			group = 7;
+			break;
+		case SOLOSTAGEINDEX_ATTACKSHIP:
+			group = 8;
+			break;
+		case SOLOSTAGEINDEX_SKEDARRUINS:
+			group = 9;
+			break;
+	}
+
+	return group;
+}
+
+void addCutscene(u8 missionIndex)
+{
+	s32 i;
+	u8 index = 0;
+
+	for (i = 0; i < ARRAYCOUNT(unlockedCutscenes); i++) {
+		if (unlockedCutscenes[i].name == NULL) {
+			index = i;
+			break;
+		}
+	}
+
+	switch (missionIndex) {
+		case SOLOSTAGEINDEX_DEFECTION:
+			unlockedCutscenesNumbers[index] = 0;
+			unlockedCutscenes[index++] = g_Cutscenes[0];
+			unlockedCutscenesNumbers[index] = 1;
+			unlockedCutscenes[index] = g_Cutscenes[1];
+			break;
+		case SOLOSTAGEINDEX_INVESTIGATION:
+			unlockedCutscenesNumbers[index] = 2;
+			unlockedCutscenes[index++] = g_Cutscenes[2];
+			unlockedCutscenesNumbers[index] = 3;
+			unlockedCutscenes[index] = g_Cutscenes[3];
+			break;
+		case SOLOSTAGEINDEX_EXTRACTION:
+			unlockedCutscenesNumbers[index] = 4;
+			unlockedCutscenes[index++] = g_Cutscenes[4];
+			unlockedCutscenesNumbers[index] = 5;
+			unlockedCutscenes[index] = g_Cutscenes[5];
+			break;
+		case SOLOSTAGEINDEX_VILLA:
+			unlockedCutscenesNumbers[index] = 6;
+			unlockedCutscenes[index++] = g_Cutscenes[6];
+			unlockedCutscenesNumbers[index] = 7;
+			unlockedCutscenes[index] = g_Cutscenes[7];
+			break;
+		case SOLOSTAGEINDEX_CHICAGO:
+			unlockedCutscenesNumbers[index] = 8;
+			unlockedCutscenes[index++] = g_Cutscenes[8];
+			unlockedCutscenesNumbers[index] = 9;
+			unlockedCutscenes[index] = g_Cutscenes[9];
+			break;
+		case SOLOSTAGEINDEX_G5BUILDING:
+			unlockedCutscenesNumbers[index] = 10;
+			unlockedCutscenes[index++] = g_Cutscenes[10];
+			unlockedCutscenesNumbers[index] = 11;
+			unlockedCutscenes[index++] = g_Cutscenes[11];
+			unlockedCutscenesNumbers[index] = 12;
+			unlockedCutscenes[index] = g_Cutscenes[12];
+			break;
+		case SOLOSTAGEINDEX_INFILTRATION:
+			unlockedCutscenesNumbers[index] = 13;
+			unlockedCutscenes[index++] = g_Cutscenes[13];
+			unlockedCutscenesNumbers[index] = 14;
+			unlockedCutscenes[index] = g_Cutscenes[14];
+			break;
+		case SOLOSTAGEINDEX_RESCUE:
+			unlockedCutscenesNumbers[index] = 15;
+			unlockedCutscenes[index++] = g_Cutscenes[15];
+			unlockedCutscenesNumbers[index] = 16;
+			unlockedCutscenes[index] = g_Cutscenes[16];
+			break;
+		case SOLOSTAGEINDEX_ESCAPE:
+			unlockedCutscenesNumbers[index] = 17;
+			unlockedCutscenes[index++] = g_Cutscenes[17];
+			unlockedCutscenesNumbers[index] = 18;
+			unlockedCutscenes[index++] = g_Cutscenes[18];
+			unlockedCutscenesNumbers[index] = 19;
+			unlockedCutscenes[index] = g_Cutscenes[19];
+			break;
+		case SOLOSTAGEINDEX_AIRBASE:
+			unlockedCutscenesNumbers[index] = 20;
+			unlockedCutscenes[index++] = g_Cutscenes[20];
+			unlockedCutscenesNumbers[index] = 21;
+			unlockedCutscenes[index] = g_Cutscenes[21];
+			break;
+		case SOLOSTAGEINDEX_AIRFORCEONE:
+			unlockedCutscenesNumbers[index] = 22;
+			unlockedCutscenes[index++] = g_Cutscenes[22];
+			unlockedCutscenesNumbers[index] = 23;
+			unlockedCutscenes[index++] = g_Cutscenes[23];
+			unlockedCutscenesNumbers[index] = 24;
+			unlockedCutscenes[index] = g_Cutscenes[24];
+			break;
+		case SOLOSTAGEINDEX_CRASHSITE:
+			unlockedCutscenesNumbers[index] = 25;
+			unlockedCutscenes[index++] = g_Cutscenes[25];
+			unlockedCutscenesNumbers[index] = 26;
+			unlockedCutscenes[index] = g_Cutscenes[26];
+			break;
+		case SOLOSTAGEINDEX_PELAGIC:
+			unlockedCutscenesNumbers[index] = 27;
+			unlockedCutscenes[index++] = g_Cutscenes[27];
+			unlockedCutscenesNumbers[index] = 28;
+			unlockedCutscenes[index] = g_Cutscenes[28];
+			break;
+		case SOLOSTAGEINDEX_DEEPSEA:
+			unlockedCutscenesNumbers[index] = 29;
+			unlockedCutscenes[index++] = g_Cutscenes[29];
+			unlockedCutscenesNumbers[index] = 30;
+			unlockedCutscenes[index++] = g_Cutscenes[30];
+			unlockedCutscenesNumbers[index] = 31;
+			unlockedCutscenes[index] = g_Cutscenes[31];
+			break;
+		case SOLOSTAGEINDEX_DEFENSE:
+			unlockedCutscenesNumbers[index] = 32;
+			unlockedCutscenes[index++] = g_Cutscenes[32];
+			unlockedCutscenesNumbers[index] = 33;
+			unlockedCutscenes[index] = g_Cutscenes[33];
+			break;
+		case SOLOSTAGEINDEX_ATTACKSHIP:
+			unlockedCutscenesNumbers[index] = 34;
+			unlockedCutscenes[index++] = g_Cutscenes[34];
+			unlockedCutscenesNumbers[index] = 35;
+			unlockedCutscenes[index] = g_Cutscenes[35];
+			break;
+		case SOLOSTAGEINDEX_SKEDARRUINS:
+			unlockedCutscenesNumbers[index] = 36;
+			unlockedCutscenes[index++] = g_Cutscenes[36];
+			unlockedCutscenesNumbers[index] = 37;
+			unlockedCutscenes[index] = g_Cutscenes[37];
+			break;
+	}
+
+	u8 group = getMissionGroup(missionIndex);
+	u16 name = cutsceneGroups[group].name;
+
+	bool found = false;
+	// Check if name was already put in
+	for (i = 1; i < ARRAYCOUNT(unlockedGroups); i++) {
+		if (name == unlockedGroups[i].name) {
+			found = true;
+			break;
+		}
+	}
+
+	// Add group
+	if (!found) {
+		for (i = 1; i < ARRAYCOUNT(unlockedGroups); i++) {
+			if (unlockedGroups[i].name == NULL) {
+				unlockedGroups[i] = cutsceneGroups[group];
+				break;
+			}
+		}
+	}
+}
+
+void updateCutsceneGroups(void)
+{
+	s32 i;
+	s32 j;
+
+	u8 ddCount = 0;
+	u8 villaCount = 0;
+	u8 g5Count = 0;
+	u8 a51Count = 0;
+	u8 afoCount = 0;
+	u8 pelagicCount = 0;
+	u8 defenseCount = 0;
+	u8 attackShipCount = 0;
+	u8 skedarRuinsCount = 0;
+
+	// Get the count of cutscenes in the mission group
+	for (i = 0; i < 17; i++) {
+		for (j = 0; j < 3; j++) {
+			if (completedMissions[i][j] == 1) {
+				switch (i) {
+					case SOLOSTAGEINDEX_DEFECTION:
+					case SOLOSTAGEINDEX_INVESTIGATION:
+					case SOLOSTAGEINDEX_EXTRACTION:
+						ddCount += 2;
+						break;
+					case SOLOSTAGEINDEX_VILLA:
+						villaCount += 2;
+						break;
+					case SOLOSTAGEINDEX_CHICAGO:
+						g5Count += 2;
+						break;
+					case SOLOSTAGEINDEX_G5BUILDING:
+						g5Count += 3;
+						break;
+					case SOLOSTAGEINDEX_INFILTRATION:
+					case SOLOSTAGEINDEX_RESCUE:
+						a51Count += 2;
+						break;
+					case SOLOSTAGEINDEX_ESCAPE:
+						a51Count += 3;
+						break;
+					case SOLOSTAGEINDEX_AIRBASE:
+					case SOLOSTAGEINDEX_CRASHSITE:
+						afoCount += 2;
+						break;
+					case SOLOSTAGEINDEX_AIRFORCEONE:
+						afoCount += 3;
+						break;
+					case SOLOSTAGEINDEX_PELAGIC:
+						pelagicCount += 2;
+						break;
+					case SOLOSTAGEINDEX_DEEPSEA:
+						pelagicCount += 3;
+						break;
+					case SOLOSTAGEINDEX_DEFENSE:
+						defenseCount += 2;
+						break;
+					case SOLOSTAGEINDEX_ATTACKSHIP:
+						attackShipCount += 2;
+						break;
+					case SOLOSTAGEINDEX_SKEDARRUINS:
+						skedarRuinsCount += 2;
+						break;
+				}
+				break;
+			}
+		}
+	}
+
+	for (i = 1; i < ARRAYCOUNT(unlockedGroups); i++) {
+		u8 count = 0;
+
+		switch (unlockedGroups[i].name) {
+			case L_OPTIONS_446: // Mission 9 - Skedar Ruins
+				count += attackShipCount;
+			case L_OPTIONS_445: // Mission 8 - Skedar Attack Ship
+				count += defenseCount;
+			case L_OPTIONS_444: // Mission 7 - Carrington Institute
+				count += pelagicCount;
+			case L_OPTIONS_443: // Mission 6 - Pelagic II
+				count += afoCount;
+			case L_OPTIONS_442: // Mission 5 - Air Force One
+				count += a51Count;
+			case L_OPTIONS_441: // Mission 4 - Area 51
+				count += g5Count;
+			case L_OPTIONS_440: // Mission 3 - G5 Building
+				count += villaCount;
+			case L_OPTIONS_439: // Mission 2 - Carrington Villa
+				count += ddCount;
+			case L_OPTIONS_438: // Mission 1 - dataDyne Central
+				count += 1;
+				break;
+			default:
+				break;
+		}
+
+		if (count > 0) {
+			unlockedGroups[i].first_cutscene_index = count;
+		}
+		else {
+			unlockedGroups[i].first_cutscene_index = 99;
+		}
+
+		// printf("first_cutscene_index: %d\n", unlockedGroups[i].first_cutscene_index);
+	}
+}
+
+void updateCinemaCutscenes(void)
+{
+	s32 i;
+
+	for (i = 0; i < ARRAYCOUNT(unlockedCutscenes); i++) {
+		unlockedCutscenesNumbers[i] = -1;
+		unlockedCutscenes[i] = (struct cutscene){0};
+	}
+
+	for (i = 0; i < ARRAYCOUNT(unlockedGroups); i++) {
+		unlockedGroups[i] = (struct cutscenegroup){0};
+	}
+
+	unlockedGroups[0] = cutsceneGroups[0];
+
+	for (s32 s = 0; s < 17; s++) {
+		for (s32 d = 0; d < 3; d++) {
+			if (completedMissions[s][d] == 1) {
+				addCutscene(s);
+				break;
+			}
+		}
+	}
+
+	updateCutsceneCount();
+	updateCutsceneGroups();
+}
 
 MenuItemHandlerResult menuhandlerCinema(s32 operation, struct menuitem *item, union handlerdata *data)
 {
@@ -4944,18 +5352,21 @@ MenuItemHandlerResult menuhandlerCinema(s32 operation, struct menuitem *item, un
 	switch (operation) {
 	case MENUOP_GETOPTIONCOUNT:
 		// Add one for Play All option
-		data->list.value = g_CutsceneCountsByMission[getNumCompletedMissions()] + 1;
+		data->list.value = g_CutsceneCountsByMission[getTotalCompletedMissions()] + 1;
+		if (getTotalCompletedMissions() == 0 || !IsConnected()) {
+			data->list.value = 0;
+		}
 		break;
 	case MENUOP_GETOPTIONTEXT:
 		if (data->list.value == 0) {
 			sprintf(g_StringPointer, langGet(L_OPTIONS_448)); // "Play All"
 			return (uintptr_t) g_StringPointer;
 		}
-		return (uintptr_t) langGet(g_Cutscenes[data->list.value - 1].name);
+		return (uintptr_t) langGet(unlockedCutscenes[data->list.value - 1].name);
 	case MENUOP_SET:
 		if (data->list.value == 0) {
 			// Play all
-			s32 index = getNumCompletedMissions();
+			s32 index = getTotalCompletedMissions();
 			g_Vars.autocutgroupcur = 0;
 			g_Vars.autocutgroupleft = g_CutsceneCountsByMission[index];
 			menuPopDialog();
@@ -4972,12 +5383,12 @@ MenuItemHandlerResult menuhandlerCinema(s32 operation, struct menuitem *item, un
 		data->list.value = 0xfffff;
 		break;
 	case MENUOP_GETOPTGROUPCOUNT:
-		data->list.value = ARRAYCOUNT(groups);
+		data->list.value = ARRAYCOUNT(unlockedGroups);
 		break;
 	case MENUOP_GETOPTGROUPTEXT:
-		return (uintptr_t) langGet(groups[data->list.value].name);
+		return (uintptr_t) langGet(unlockedGroups[data->list.value].name);
 	case MENUOP_GETGROUPSTARTINDEX:
-		data->list.groupstartindex = groups[data->list.value].first_cutscene_index;
+		data->list.groupstartindex = unlockedGroups[data->list.value].first_cutscene_index;
 		break;
 	}
 
@@ -5119,6 +5530,7 @@ MenuDialogHandlerResult menudialogMainMenu(s32 operation, struct menudialogdef *
 			g_MissionConfig.iscoop = false;
 			g_MissionConfig.isanti = false;
 		}
+		updateCinemaCutscenes();
 		break;
 	}
 
