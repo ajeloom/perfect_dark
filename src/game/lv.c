@@ -3003,7 +3003,7 @@ void spawnSkedar(s32 pad_id)
         chr->chrflags |= CHRCFLAG_FORCEAUTOAIM;
         chr->chrflags |= CHRCFLAG_RUNFASTER;
 
-        if (randomEnemyWeapons) {
+        if (randomEnemyWeapons && !g_Vars.normmplayerisrunning) {
 			u8 randomWeapon = APGetRandomWeapon();
             chrGiveWeapon(chr, playermgrGetModelOfWeapon(randomWeapon), randomWeapon, 0);
         }
