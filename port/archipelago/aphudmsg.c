@@ -19,6 +19,8 @@ s32 ap_NumHudMessages = 0;
 struct hudmessage *ap_HudMessages = NULL;
 extern struct hudmsgtype g_HudmsgTypes[];
 
+extern bool disableItemMessage;
+
 Gfx *apHudmsgRenderBox(Gfx *gdl, s32 x1, s32 y1, s32 x2, s32 y2, f32 bgopacity, u32 bordercolour, f32 textopacity)
 {
 	f32 f0;
@@ -113,6 +115,10 @@ s32 apHudmsgGetNext(s32 refid)
 
 void apHudmsgCreate(char *text, s32 type)
 {
+	if (disableItemMessage) {
+		return;
+	}
+
 	apHudmsgCreateFromArgs(text, type,
 			g_HudmsgTypes[type].unk00,
 			g_HudmsgTypes[type].unk01,
