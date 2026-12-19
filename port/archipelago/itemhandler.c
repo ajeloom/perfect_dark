@@ -1298,10 +1298,10 @@ void GetNextProgressiveWeapon(int weaponNumbersArray[], int currentWeaponNumber)
         if (g_Vars.stagenum != STAGE_CITRAINING && !g_Vars.normmplayerisrunning) {
             // Co-operative
             if (currentWeaponNumber > 1) {
-                invRemoveItemByNum(weaponNumbersArray[currentWeaponNumber - 1]);
+                invRemoveLockedWeapons();
             }
 
-            invGiveSingleWeapon(weaponNumbersArray[currentWeaponNumber]);
+            invGetProgressiveWeapons();
             
             // Switch to weapon if you are still holding the one that was removed
             if (g_Vars.currentplayer->gunctrl.weaponnum == weaponNumbersArray[currentWeaponNumber - 1]) {
@@ -1313,10 +1313,10 @@ void GetNextProgressiveWeapon(int weaponNumbersArray[], int currentWeaponNumber)
                 && allowProgWeaponInChallenges == 1) {
             // Allow Progressive Weapons in Challenges
             if (currentWeaponNumber > 1) {
-                invRemoveItemByNum(weaponNumbersArray[currentWeaponNumber - 1]);
+                invRemoveLockedWeapons();
             }
 
-            invGiveSingleWeapon(weaponNumbersArray[currentWeaponNumber]);
+            invGetProgressiveWeapons();
 
             // Switch to weapon if you are still holding the one that was removed
             if (g_Vars.currentplayer->gunctrl.weaponnum == weaponNumbersArray[currentWeaponNumber - 1]) {

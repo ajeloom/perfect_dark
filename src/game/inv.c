@@ -1333,8 +1333,8 @@ void invRemoveLockedWeapons(void)
 
 			if (hasGlassanity) {
 				if (g_Vars.stagenum == STAGE_INVESTIGATION
-						|| g_Vars.stagenum == STAGE_DEFENSE 
-						|| g_Vars.stagenum == STAGE_AIRBASE) {
+						|| g_Vars.stagenum == STAGE_AIRBASE
+						|| g_Vars.stagenum == STAGE_DEFENSE) {
 					if (i == WEAPON_SLAYER
 							&& unlockedWeapons[WEAPON_SLAYER] == 1
 							&& unlockedWeapons[WEAPON_ROCKETLAUNCHER] == 0) {
@@ -1345,8 +1345,21 @@ void invRemoveLockedWeapons(void)
 						continue;
 					}
 				}
-				else if (g_Vars.stagenum == STAGE_CHICAGO
-						|| g_Vars.stagenum == STAGE_G5BUILDING
+				else if (g_Vars.stagenum == STAGE_CHICAGO) {
+					if (i == WEAPON_TIMEDMINE
+							&& unlockedWeapons[WEAPON_TIMEDMINE] == 1
+							&& progressiveWeaponNumbers[progressiveWeapon] != WEAPON_PROXIMITYMINE
+							&& progressiveWeaponNumbers[progressiveWeapon] != WEAPON_GRENADE
+							&& progressiveWeaponNumbers[progressiveWeapon] != WEAPON_SLAYER
+							&& progressiveWeaponNumbers[progressiveWeapon] != WEAPON_REMOTEMINE
+							&& progressiveWeaponNumbers[progressiveWeapon] != WEAPON_ROCKETLAUNCHER
+							&& progressiveWeaponNumbers[progressiveWeapon] != WEAPON_DEVASTATOR
+							&& progressiveWeaponNumbers[progressiveWeapon] != WEAPON_SUPERDRAGON
+							&& progressiveWeaponNumbers[progressiveWeapon] != WEAPON_PHOENIX) {
+						continue;
+					}
+				}
+				else if (g_Vars.stagenum == STAGE_G5BUILDING
 						|| g_Vars.stagenum == STAGE_MAIANSOS) {
 					if (progressiveWeaponNumbers[progressiveWeapon] != WEAPON_DRAGON
 							&& progressiveWeaponNumbers[progressiveWeapon] != WEAPON_TIMEDMINE
@@ -1363,9 +1376,27 @@ void invRemoveLockedWeapons(void)
 								&& unlockedWeapons[WEAPON_TIMEDMINE] == 0) {
 							continue;
 						}
-						else if (i == WEAPON_TIMEDMINE && unlockedWeapons[WEAPON_TIMEDMINE] == 1) {
+						else if (i == WEAPON_TIMEDMINE 
+								&& unlockedWeapons[WEAPON_TIMEDMINE] == 1) {
 							continue;
 						}
+					}
+				}
+
+				if (g_Vars.stagenum == STAGE_INVESTIGATION
+						|| g_Vars.stagenum == STAGE_G5BUILDING
+						|| g_Vars.stagenum == STAGE_RESCUE
+						|| g_Vars.stagenum == STAGE_ESCAPE
+						|| g_Vars.stagenum == STAGE_PELAGIC
+						|| g_Vars.stagenum == STAGE_DEFENSE
+						|| g_Vars.stagenum == STAGE_MAIANSOS) {
+					if (i == WEAPON_LASER
+							&& unlockedWeapons[WEAPON_LASER] == 1
+							&& (progressiveWeaponNumbers[progressiveWeapon] == WEAPON_CROSSBOW
+							|| progressiveWeaponNumbers[progressiveWeapon] == WEAPON_SLAYER
+							|| progressiveWeaponNumbers[progressiveWeapon] == WEAPON_ROCKETLAUNCHER
+							|| progressiveWeaponNumbers[progressiveWeapon] == WEAPON_DEVASTATOR)) {
+						continue;
 					}
 				}
 			}
@@ -1398,8 +1429,8 @@ void invRemoveLockedWeapons(void)
 
 			if (hasGlassanity) {
 				if (g_Vars.stagenum == STAGE_INVESTIGATION
-						|| g_Vars.stagenum == STAGE_DEFENSE 
-						|| g_Vars.stagenum == STAGE_AIRBASE) {
+						|| g_Vars.stagenum == STAGE_AIRBASE
+						|| g_Vars.stagenum == STAGE_DEFENSE) {
 					if (i == WEAPON_SLAYER
 							&& unlockedWeapons[WEAPON_SLAYER] == 1
 							&& unlockedWeapons[WEAPON_ROCKETLAUNCHER] == 0) {
@@ -1415,10 +1446,7 @@ void invRemoveLockedWeapons(void)
 						|| g_Vars.stagenum == STAGE_MAIANSOS) {
 					if (i == WEAPON_TIMEDMINE 
 							&& unlockedWeapons[WEAPON_TIMEDMINE] == 1
-							&& progressiveExplosiveNumbers[progressiveExplosive] == WEAPON_NBOMB
-							&& progressivePistolNumbers[progressivePistol] != WEAPON_PHOENIX
-							&& progressiveRifleNumbers[progressiveRifle] != WEAPON_DRAGON
-							&& progressiveRifleNumbers[progressiveRifle] != WEAPON_SUPERDRAGON) {
+							&& progressiveExplosiveNumbers[progressiveExplosive] == WEAPON_NBOMB) {
 						continue;
 					}
 				}
@@ -1638,8 +1666,8 @@ void invGetProgressiveWeapons(void)
 		// Give explosive for Glassanity 
 		if (hasGlassanity) {
 			if (g_Vars.stagenum == STAGE_INVESTIGATION
-					|| g_Vars.stagenum == STAGE_DEFENSE
-					|| g_Vars.stagenum == STAGE_AIRBASE) {
+					|| g_Vars.stagenum == STAGE_AIRBASE
+					|| g_Vars.stagenum == STAGE_DEFENSE) {
 				if (unlockedWeapons[WEAPON_SLAYER] == 1
 						&& unlockedWeapons[WEAPON_ROCKETLAUNCHER] == 0
 						&& progressiveWeaponNumbers[progressiveWeapon] != WEAPON_SLAYER) {
@@ -1650,11 +1678,22 @@ void invGetProgressiveWeapons(void)
 					invGiveSingleWeapon(WEAPON_ROCKETLAUNCHER);
 				}
 			}
-			else if (g_Vars.stagenum == STAGE_CHICAGO
-					|| g_Vars.stagenum == STAGE_G5BUILDING
+			else if (g_Vars.stagenum == STAGE_CHICAGO) {
+				if (unlockedWeapons[WEAPON_TIMEDMINE] == 1
+						&& progressiveWeaponNumbers[progressiveWeapon] != WEAPON_PROXIMITYMINE
+						&& progressiveWeaponNumbers[progressiveWeapon] != WEAPON_GRENADE
+						&& progressiveWeaponNumbers[progressiveWeapon] != WEAPON_SLAYER
+						&& progressiveWeaponNumbers[progressiveWeapon] != WEAPON_REMOTEMINE
+						&& progressiveWeaponNumbers[progressiveWeapon] != WEAPON_ROCKETLAUNCHER
+						&& progressiveWeaponNumbers[progressiveWeapon] != WEAPON_DEVASTATOR
+						&& progressiveWeaponNumbers[progressiveWeapon] != WEAPON_SUPERDRAGON
+						&& progressiveWeaponNumbers[progressiveWeapon] != WEAPON_PHOENIX) {
+					invGiveSingleWeapon(WEAPON_TIMEDMINE);
+				}
+			}
+			else if (g_Vars.stagenum == STAGE_G5BUILDING
 					|| g_Vars.stagenum == STAGE_MAIANSOS) {
-				if ((unlockedWeapons[WEAPON_DRAGON] == 1 || unlockedWeapons[WEAPON_TIMEDMINE] == 1)
-						&& (progressiveWeaponNumbers[progressiveWeapon] != WEAPON_DRAGON
+				if ((progressiveWeaponNumbers[progressiveWeapon] != WEAPON_DRAGON
 							&& progressiveWeaponNumbers[progressiveWeapon] != WEAPON_TIMEDMINE
 							&& progressiveWeaponNumbers[progressiveWeapon] != WEAPON_PROXIMITYMINE
 							&& progressiveWeaponNumbers[progressiveWeapon] != WEAPON_GRENADE
@@ -1664,10 +1703,11 @@ void invGetProgressiveWeapons(void)
 							&& progressiveWeaponNumbers[progressiveWeapon] != WEAPON_DEVASTATOR
 							&& progressiveWeaponNumbers[progressiveWeapon] != WEAPON_SUPERDRAGON
 							&& progressiveWeaponNumbers[progressiveWeapon] != WEAPON_PHOENIX)) {
-					if (unlockedWeapons[WEAPON_TIMEDMINE] == 0) {
+					if (unlockedWeapons[WEAPON_DRAGON] == 1 
+							&& unlockedWeapons[WEAPON_TIMEDMINE] == 0) {
 						invGiveSingleWeapon(WEAPON_DRAGON);
 					}
-					else {
+					else if (unlockedWeapons[WEAPON_TIMEDMINE] == 1) {
 						invGiveSingleWeapon(WEAPON_TIMEDMINE);
 					}
 				}
@@ -1681,7 +1721,8 @@ void invGetProgressiveWeapons(void)
 					|| g_Vars.stagenum == STAGE_PELAGIC
 					|| g_Vars.stagenum == STAGE_DEFENSE
 					|| g_Vars.stagenum == STAGE_MAIANSOS) {
-				if (progressiveWeaponNumbers[progressiveWeapon] == WEAPON_SLAYER
+				if (progressiveWeaponNumbers[progressiveWeapon] == WEAPON_CROSSBOW
+						|| progressiveWeaponNumbers[progressiveWeapon] == WEAPON_SLAYER
 						|| progressiveWeaponNumbers[progressiveWeapon] == WEAPON_ROCKETLAUNCHER
 						|| progressiveWeaponNumbers[progressiveWeapon] == WEAPON_DEVASTATOR) {
 					invGiveSingleWeapon(WEAPON_LASER);
@@ -1747,8 +1788,8 @@ void invGetProgressiveWeapons(void)
 			// Give explosive for Glassanity
 			if (hasGlassanity) {
 				if (g_Vars.stagenum == STAGE_INVESTIGATION
-						|| g_Vars.stagenum == STAGE_DEFENSE
-						|| g_Vars.stagenum == STAGE_AIRBASE) {
+						|| g_Vars.stagenum == STAGE_AIRBASE
+						|| g_Vars.stagenum == STAGE_DEFENSE) {
 					if (unlockedWeapons[WEAPON_SLAYER] == 1
 							&& unlockedWeapons[WEAPON_ROCKETLAUNCHER] == 0
 							&& progressiveExplosiveNumbers[progressiveExplosive] != WEAPON_SLAYER) {
@@ -1763,10 +1804,7 @@ void invGetProgressiveWeapons(void)
 						|| g_Vars.stagenum == STAGE_G5BUILDING
 						|| g_Vars.stagenum == STAGE_MAIANSOS) {
 					if (unlockedWeapons[WEAPON_TIMEDMINE] == 1
-							&& progressiveExplosiveNumbers[progressiveExplosive] == WEAPON_NBOMB
-							&& progressivePistolNumbers[progressivePistol] != WEAPON_PHOENIX
-							&& progressiveRifleNumbers[progressiveRifle] != WEAPON_DRAGON
-							&& progressiveRifleNumbers[progressiveRifle] != WEAPON_SUPERDRAGON) {
+							&& progressiveExplosiveNumbers[progressiveExplosive] == WEAPON_NBOMB) {
 						invGiveSingleWeapon(WEAPON_TIMEDMINE);
 					}
 				}
