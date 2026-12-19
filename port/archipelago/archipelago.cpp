@@ -1733,6 +1733,7 @@ bool Initialize() {
         failedToConnectTotal++;
         sprintf(buffer, "Disconnected from server. Reconnecting...\n");
         setAPConnectionText(buffer);
+        resetAP(false);
     });
 
     // Called as reply to ConnectSlot when successful. argument is slot data.
