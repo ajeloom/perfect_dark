@@ -1259,13 +1259,13 @@ void invRemoveLockedWeapons(void)
 				continue;
 			}
 
-			// Don't clear Laptop Gun on certain weapons
+			// Don't clear Laser when you are on these weapons
 			if ((progressiveWeaponNumbers[progressiveWeapon] == WEAPON_TIMEDMINE
 					|| progressiveWeaponNumbers[progressiveWeapon] == WEAPON_PROXIMITYMINE
 					|| progressiveWeaponNumbers[progressiveWeapon] == WEAPON_GRENADE
 					|| progressiveWeaponNumbers[progressiveWeapon] == WEAPON_REMOTEMINE
 					|| progressiveWeaponNumbers[progressiveWeapon] == WEAPON_NBOMB)
-					&& i == WEAPON_LAPTOPGUN) {
+					&& i == WEAPON_LASER) {
 				continue;
 			}
 
@@ -1579,13 +1579,13 @@ void invGetProgressiveWeapons(void)
 	else if (weaponProgressionType == WEAPONPROG_ONEGUN) {
 		invGiveSingleWeapon(progressiveWeaponNumbers[progressiveWeapon]);
 
-		// Give the Laptop Gun for Mines, Grenade, and N-Bomb
+		// Give the Laser for Mines, Grenade, and N-Bomb
 		if (progressiveWeaponNumbers[progressiveWeapon] == WEAPON_TIMEDMINE
 				|| progressiveWeaponNumbers[progressiveWeapon] == WEAPON_PROXIMITYMINE
 				|| progressiveWeaponNumbers[progressiveWeapon] == WEAPON_GRENADE
 				|| progressiveWeaponNumbers[progressiveWeapon] == WEAPON_REMOTEMINE
 				|| progressiveWeaponNumbers[progressiveWeapon] == WEAPON_NBOMB) {
-			invGiveSingleWeapon(WEAPON_LAPTOPGUN);
+			invGiveSingleWeapon(WEAPON_LASER);
 		}
 
 		// Need laser to destroy things
