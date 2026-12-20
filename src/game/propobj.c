@@ -13906,7 +13906,7 @@ Gfx *objRender(struct prop *prop, Gfx *gdl, bool xlupass)
 					|| (weapon->weaponnum == WEAPON_MAULER && location == 32045)
 					|| (weapon->weaponnum == WEAPON_SLAYER && location == 32466)
 					|| (weapon->weaponnum == WEAPON_FALCON2
-						&& (location == 36468 || location == 36469))
+						&& (location == 36033 || location == 36468 || location == 36469))
 					|| (weapon->weaponnum == WEAPON_PSYCHOSISGUN && location == 38919)
 					|| (weapon->weaponnum == WEAPON_EYESPY && location == 10000)) {
 				if (LocationExists(location) 
@@ -17691,6 +17691,7 @@ s32 propPickupByPlayer(struct prop *prop, bool showhudmsg)
 						break;
 					case STAGE_MBR:
 						if (obj->pad == 15
+								|| obj->pad == 33
 								|| obj->pad == 466
 								|| obj->pad == 468
 								|| obj->pad == 469

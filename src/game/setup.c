@@ -794,6 +794,8 @@ void setupPlaceWeapon(struct weaponobj *weapon, s32 cmdindex)
 									&& chr->chrnum == 0x002d)
 								|| (g_Vars.stagenum == STAGE_MBR // Double CMP150
 									&& chr->chrnum == 0x000f)
+								|| (g_Vars.stagenum == STAGE_MBR // Double Falcon 2
+									&& chr->chrnum == 0x21)
 								|| (g_Vars.stagenum == STAGE_MAIANSOS // Falcon 2
 									&& chr->chrnum == 0x45
 									&& weaponProgressionType == WEAPONPROG_DISABLED)

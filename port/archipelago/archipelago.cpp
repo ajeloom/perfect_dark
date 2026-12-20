@@ -1082,6 +1082,7 @@ std::map<int, std::string> locationNames = {
     {34337, "Skedar Ruins (Agent): Shield (behind the fallen pillar)"},
     {36010, "Mr. Blonde's Revenge (Agent/Special): 3F Shield"},
     {36015, "Mr. Blonde's Revenge: 1F double CMP150 (from guard near bottom elevator)"},
+    {36033, "Mr. Blonde's Revenge (Perfect Agent): double Falcon 2 (from dataDyne Captain)"},
     {36466, "Mr. Blonde's Revenge: 2F Laptop Gun"},
     {36468, "Mr. Blonde's Revenge: 2F Falcon 2 (on right)"},
     {36469, "Mr. Blonde's Revenge: 2F Falcon 2 (on left)"},
