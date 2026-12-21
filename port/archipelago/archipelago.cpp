@@ -587,7 +587,7 @@ std::map<int, std::string> locationNames = {
     {194, "Air Force One (Perfect Agent): Locate and retrieve equipment"},
     {195, "Air Force One (Perfect Agent): Locate President"},
     {196, "Air Force One (Perfect Agent): Get President to escape capsule"},
-    {197, "Air Force One (Perfect Agent): Secure Air Force One flight plan"},
+    {197, "Air Force One (Perfect Agent): Secure Air Force One flight path"},
     {198, "Air Force One (Perfect Agent): Detach UFO from Air Force One"},
     {199, "Crash Site (Perfect Agent): Retrieve Presidential medical scanner"},
     {200, "Crash Site (Perfect Agent): Activate distress beacon"},
