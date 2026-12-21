@@ -4477,6 +4477,10 @@ void chrDamage(struct chrdata *chr, f32 damage, struct coord *vector, struct gse
 			damage *= g_Vars.currentplayerstats->damagescale;
 			setCurrentPlayerNum(prevplayernum);
 		}
+		else if (vprop->type == PROPTYPE_CHR && (g_MpSetup.options & MPOPTION_ONEHITKILLS)) {
+			// One-Hit Kills affects Skedar Trap enemies
+			damage *= 100;
+		}
 	}
 
 	// Apply rumble
