@@ -620,7 +620,14 @@ void collectPickupItem(u8 missionIndex, u32 padnum)
 
 void collectGlassItem(u32 padnum, u8 missionIndex)
 {
-    int location = getGlassLocation(padnum, missionIndex);
+    int location = 0;
+    if (g_Vars.normmplayerisrunning) {
+        location = 62000 + padnum;
+    }
+    else {
+        location = getGlassLocation(padnum, missionIndex);
+    }
+
 	if (hasGlassanity == 1) {
 		InternalCollectAPItem(location);
 	}

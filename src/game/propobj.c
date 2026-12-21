@@ -13952,7 +13952,13 @@ Gfx *objRender(struct prop *prop, Gfx *gdl, bool xlupass)
 			&& (obj->type == OBJTYPE_GLASS 
 			|| obj->type == OBJTYPE_TINTEDGLASS 
 			|| (obj->type == OBJTYPE_DOOR && ((struct doorobj *)obj)->doorflags & DOORFLAG_WINDOWED))) {
-		int location = getGlassLocation(obj->pad, g_MissionConfig.stageindex);
+		int location = 0;
+		if (g_Vars.normmplayerisrunning) {
+			location = 62000 + obj->pad;
+		}
+		else {
+			location = getGlassLocation(obj->pad, g_MissionConfig.stageindex);
+		}
 
 		if (LocationExists(location) && !IsLocationCompleted(location)) {
 			colour[0] = 0;
