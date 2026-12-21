@@ -13,6 +13,7 @@ void collectClassicWeaponCheatItem(u8 weaponIndex);
 void collectMPFeatureItem(u32 mpFeature);
 void collectAlternateExitItem(u8 missionIndex, u8 difficulty, u8 exitNum);
 void collectPickupItem(u8 missionIndex, u32 padnum);
+void collectChallengePickupItem(u8 challengeIndex, u32 weaponnum);
 void collectGlassItem(u32 padnum, u8 missionIndex);
 void printSentItemMessage(const char* itemname, const char* recipient, const char* location);
 void initializeStartingItems();

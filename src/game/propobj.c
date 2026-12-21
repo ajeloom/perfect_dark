@@ -2,6 +2,7 @@
 #include "constants.h"
 #include "game/bondmove.h"
 #include "game/bondwalk.h"
+#include "game/challenge.h"
 #include "game/cheats.h"
 #include "game/chraction.h"
 #include "game/chrai.h"
@@ -13946,6 +13947,60 @@ Gfx *objRender(struct prop *prop, Gfx *gdl, bool xlupass)
 			}
 		}
 	}
+	else if (hasPickupsanity 
+			&& g_Vars.normmplayerisrunning
+			&& (obj->type == OBJTYPE_WEAPON
+			|| obj->type == OBJTYPE_SHIELD
+			|| obj->type == OBJTYPE_MULTIAMMOCRATE)) {
+		int location = 0;
+		if (obj->type == OBJTYPE_WEAPON) {
+			struct weaponobj *weapon = (struct weaponobj *)obj;
+			location = 64000 + (100 * challengeGetCurrent()) + weapon->weaponnum;
+		}
+		else if (obj->type == OBJTYPE_SHIELD) {
+			location = 64000 + (100 * challengeGetCurrent()) + WEAPON_MPSHIELD;
+		}
+		else if (obj->type == OBJTYPE_MULTIAMMOCRATE) {
+			struct multiammocrateobj *crate = (struct multiammocrateobj *)obj;
+			for (i = 0; i < 19; i++) {
+				s32 qty = crate->slots[i].quantity;
+				s8 weaponID = -1;
+				if (qty > 0) {
+					switch (i + 1) {
+						case AMMOTYPE_GRENADE:
+							weaponID = WEAPON_GRENADE;
+							break;
+						case AMMOTYPE_REMOTE_MINE:
+							weaponID = WEAPON_REMOTEMINE;
+							break;
+						case AMMOTYPE_PROXY_MINE:
+							weaponID = WEAPON_PROXIMITYMINE;
+							break;
+						case AMMOTYPE_TIMED_MINE:
+							weaponID = WEAPON_TIMEDMINE;
+							break;
+						case AMMOTYPE_NBOMB:
+							weaponID = WEAPON_NBOMB;
+							break;					
+						case AMMOTYPE_KNIFE:
+							weaponID = WEAPON_COMBATKNIFE;
+							break;
+					}
+
+					location = 64000 + (100 * challengeGetCurrent()) + weaponID;
+					break;
+				}
+			}
+		}
+
+		if (LocationExists(location) 
+				&& !IsLocationCompleted(location)) {
+			colour[0] = 0;
+			colour[1] = 0xff;
+			colour[2] = 0;
+			colour[3] = 125;
+		}
+	}
 
 	// Highlight breakable glass for Glassanity
 	if (hasGlassanity 
@@ -17503,6 +17558,7 @@ s32 propPickupByPlayer(struct prop *prop, bool showhudmsg)
 				}
 
 				s8 weaponID = -1;
+				if (qty > 0) {
 				switch (i + 1) {
 					case AMMOTYPE_GRENADE:
 						weaponID = WEAPON_GRENADE;
@@ -17526,6 +17582,12 @@ s32 propPickupByPlayer(struct prop *prop, bool showhudmsg)
 
 				if (weaponID > -1 && unlockedWeapons[weaponID] == 0) {
 					continue;
+				}
+					else if (weaponID > -1 && unlockedWeapons[weaponID] == 1) {
+						if (g_BossFile.locktype == MPLOCKTYPE_CHALLENGE) {
+							collectChallengePickupItem(challengeGetCurrent(), weaponID);
+						}
+					}
 				}
 
 				ammoHandlePickup(i + 1, qty, false, showhudmsg);
@@ -17554,6 +17616,10 @@ s32 propPickupByPlayer(struct prop *prop, bool showhudmsg)
 						weaponPlayPickupSound(weapon->weaponnum);
 					}
 
+					if (g_BossFile.locktype == MPLOCKTYPE_CHALLENGE) {
+						collectChallengePickupItem(challengeGetCurrent(), WEAPON_BRIEFCASE2);
+					}
+
 					return sp64;
 				}
 
@@ -17564,12 +17630,19 @@ s32 propPickupByPlayer(struct prop *prop, bool showhudmsg)
 						weaponPlayPickupSound(weapon->weaponnum);
 					}
 
+					if (g_BossFile.locktype == MPLOCKTYPE_CHALLENGE) {
+						collectChallengePickupItem(challengeGetCurrent(), WEAPON_DATAUPLINK);
+					}
+
 					return sp64;
 				}
 			}
 
 			// Send weapon pick up check
-			if (!g_Vars.normmplayerisrunning) {
+			if (g_Vars.normmplayerisrunning && g_BossFile.locktype == MPLOCKTYPE_CHALLENGE) {
+				collectChallengePickupItem(challengeGetCurrent(), weapon->weaponnum);
+			}
+			else if (!g_Vars.normmplayerisrunning) {
 				switch (g_Vars.stagenum) {
 					case STAGE_DEFECTION:
 						if (obj->pad == 33
@@ -17870,7 +17943,10 @@ s32 propPickupByPlayer(struct prop *prop, bool showhudmsg)
 			}
 
 			// Send shield pick up check
-			if (!g_Vars.normmplayerisrunning) {
+			if (g_Vars.normmplayerisrunning && g_BossFile.locktype == MPLOCKTYPE_CHALLENGE) {
+				collectChallengePickupItem(challengeGetCurrent(), WEAPON_MPSHIELD);
+			}
+			else if (!g_Vars.normmplayerisrunning) {
 				collectPickupItem(g_MissionConfig.stageindex, obj->pad);
 			}
 

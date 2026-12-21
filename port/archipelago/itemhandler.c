@@ -618,6 +618,15 @@ void collectPickupItem(u8 missionIndex, u32 padnum)
 	}
 }
 
+void collectChallengePickupItem(u8 challengeIndex, u32 weaponnum)
+{
+    uint64_t location = 64000 + (100 * challengeIndex) + weaponnum;
+
+	if (hasPickupsanity == 1 && hasChallenges == 1 && location != 0) {
+		InternalCollectAPItem(location);
+	}
+}
+
 void collectGlassItem(u32 padnum, u8 missionIndex)
 {
     int location = 0;
