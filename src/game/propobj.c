@@ -17559,30 +17559,30 @@ s32 propPickupByPlayer(struct prop *prop, bool showhudmsg)
 
 				s8 weaponID = -1;
 				if (qty > 0) {
-				switch (i + 1) {
-					case AMMOTYPE_GRENADE:
-						weaponID = WEAPON_GRENADE;
-						break;
-					case AMMOTYPE_REMOTE_MINE:
-						weaponID = WEAPON_REMOTEMINE;
-						break;
-					case AMMOTYPE_PROXY_MINE:
-						weaponID = WEAPON_PROXIMITYMINE;
-						break;
-					case AMMOTYPE_TIMED_MINE:
-						weaponID = WEAPON_TIMEDMINE;
-						break;
-					case AMMOTYPE_NBOMB:
-						weaponID = WEAPON_NBOMB;
-						break;					
-					case AMMOTYPE_KNIFE:
-						weaponID = WEAPON_COMBATKNIFE;
-						break;
-				}
+					switch (i + 1) {
+						case AMMOTYPE_GRENADE:
+							weaponID = WEAPON_GRENADE;
+							break;
+						case AMMOTYPE_REMOTE_MINE:
+							weaponID = WEAPON_REMOTEMINE;
+							break;
+						case AMMOTYPE_PROXY_MINE:
+							weaponID = WEAPON_PROXIMITYMINE;
+							break;
+						case AMMOTYPE_TIMED_MINE:
+							weaponID = WEAPON_TIMEDMINE;
+							break;
+						case AMMOTYPE_NBOMB:
+							weaponID = WEAPON_NBOMB;
+							break;
+						case AMMOTYPE_KNIFE:
+							weaponID = WEAPON_COMBATKNIFE;
+							break;
+					}
 
-				if (weaponID > -1 && unlockedWeapons[weaponID] == 0) {
-					continue;
-				}
+					if (weaponID > -1 && unlockedWeapons[weaponID] == 0) {
+						continue;
+					}
 					else if (weaponID > -1 && unlockedWeapons[weaponID] == 1) {
 						if (g_BossFile.locktype == MPLOCKTYPE_CHALLENGE) {
 							collectChallengePickupItem(challengeGetCurrent(), weaponID);
