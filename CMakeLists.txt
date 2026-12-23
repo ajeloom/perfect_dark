@@ -362,7 +362,7 @@ FetchContent_Declare(
 FetchContent_Declare(
         wswrap
         GIT_REPOSITORY https://github.com/black-sliver/wswrap.git
-        GIT_TAG d0505e0ec53a26743f11051949a0dc66bcf44951)
+        GIT_TAG 2fe4b74a23bd0edf87abea16f7f4f509898b64ce)
 
 FetchContent_MakeAvailable(json wswrap)
 
