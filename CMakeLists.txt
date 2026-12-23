@@ -358,16 +358,13 @@ include(FetchContent)
 FetchContent_Declare(
         json
         URL https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz)
-FetchContent_Declare(
-        websocketpp
-        URL https://github.com/zaphoyd/websocketpp/archive/4dfe1be74e684acca19ac1cf96cce0df9eac2a2d.zip)
 # Complete, with submodule:
 FetchContent_Declare(
         wswrap
         GIT_REPOSITORY https://github.com/black-sliver/wswrap.git
         GIT_TAG d0505e0ec53a26743f11051949a0dc66bcf44951)
 
-FetchContent_MakeAvailable(json websocketpp wswrap)
+FetchContent_MakeAvailable(json wswrap)
 
 target_precompile_headers(pd PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:apclient.hpp>")
 
@@ -377,7 +374,7 @@ target_link_libraries(pd
 target_include_directories(pd
         PRIVATE "${wswrap_SOURCE_DIR}/include"
         PRIVATE "${CMAKE_SOURCE_DIR}/archipelago_client/subprojects/asio/include"
-        PRIVATE ${websocketpp_SOURCE_DIR})
+        PRIVATE "${CMAKE_SOURCE_DIR}/archipelago_client/subprojects/websocketpp/")
 target_compile_definitions(pd
         PRIVATE AP_NO_SCHEMA ASIO_STANDALONE _WEBSOCKETPP_CPP11_THREAD_)
 if(WIN32 OR MSYS OR MINGW)
