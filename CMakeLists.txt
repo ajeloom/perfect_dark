@@ -356,9 +356,6 @@ target_include_directories(
 
 include(FetchContent)
 FetchContent_Declare(
-        asio
-        URL https://github.com/chriskohlhoff/asio/archive/f693a3eb7fe72a5f19b975289afc4f437d373d9c.zip)
-FetchContent_Declare(
         json
         URL https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz)
 FetchContent_Declare(
@@ -370,7 +367,7 @@ FetchContent_Declare(
         GIT_REPOSITORY https://github.com/black-sliver/wswrap.git
         GIT_TAG d0505e0ec53a26743f11051949a0dc66bcf44951)
 
-FetchContent_MakeAvailable(asio json websocketpp wswrap)
+FetchContent_MakeAvailable(json websocketpp wswrap)
 
 target_precompile_headers(pd PRIVATE "$<$<COMPILE_LANGUAGE:CXX>:apclient.hpp>")
 
@@ -379,7 +376,7 @@ target_link_libraries(pd
         PRIVATE nlohmann_json::nlohmann_json)
 target_include_directories(pd
         PRIVATE "${wswrap_SOURCE_DIR}/include"
-        PRIVATE "${asio_SOURCE_DIR}/asio/include"
+        PRIVATE "${CMAKE_SOURCE_DIR}/archipelago_client/subprojects/asio/include"
         PRIVATE ${websocketpp_SOURCE_DIR})
 target_compile_definitions(pd
         PRIVATE AP_NO_SCHEMA ASIO_STANDALONE _WEBSOCKETPP_CPP11_THREAD_)
