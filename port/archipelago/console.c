@@ -4,7 +4,6 @@
 #include "archipelago.h"
 #include "console.h"
 #include <stdio.h>
-#include <io.h>
 
 char consoleText[15000];
 char ap_Text[50][300];
