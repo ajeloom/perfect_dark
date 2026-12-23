@@ -58,6 +58,8 @@
 #include "types.h"
 #include "random.h"
 
+extern int hasInvincibleMissionObjs;
+
 extern int randomEnemyHeads;
 extern int randomEnemyBodies;
 extern int randomEnemyWeapons;
@@ -4283,6 +4285,7 @@ void chrDamage(struct chrdata *chr, f32 damage, struct coord *vector, struct gse
 	bool canchoke = true;
 	s32 aplayernum = -1;
 	s32 choketype = CHOKETYPE_NONE;
+	bool isinvincible = false;
 
 	if (hitpart == HITPART_HEAD) {
 		choketype = CHOKETYPE_GURGLE;
@@ -4416,6 +4419,112 @@ void chrDamage(struct chrdata *chr, f32 damage, struct coord *vector, struct gse
 
 		if (vprop->type != PROPTYPE_PLAYER) {
 			damage /= pdmodeGetEnemyHealth();
+
+			// Make these characters invincible
+			if (hasInvincibleMissionObjs && vprop->type == PROPTYPE_CHR) {
+				if ((g_Vars.stagenum == STAGE_DEFECTION
+							&& vprop->chr->chrnum == 0x24)                                    // Cassandra
+						|| (g_Vars.stagenum == STAGE_DEFECTION
+							&& vprop->chr->chrnum == 0x26)									  // Programmer
+						|| (g_Vars.stagenum == STAGE_EXTRACTION
+							&& vprop->chr->chrnum == 0x00)									  // Dr. Caroll
+						|| (g_Vars.stagenum == STAGE_VILLA
+							&& vprop->chr->chrnum == 0x50)									  // Negotiator
+						|| (g_Vars.stagenum == STAGE_ESCAPE
+							&& vprop->chr->chrnum == 0x21)                                    // Jonathan
+						|| (g_Vars.stagenum == STAGE_ESCAPE
+							&& vprop->chr->chrnum == 0x22)                                    // Elvis
+						|| (g_Vars.stagenum == STAGE_AIRFORCEONE
+							&& vprop->chr->chrnum == 0x18)									  // President
+						|| (g_Vars.stagenum == STAGE_CRASHSITE
+							&& vprop->chr->chrnum == 0x05)									  // President
+						|| (g_Vars.stagenum == STAGE_PELAGIC
+							&& vprop->chr->chrnum == 0x00)									  // Elvis
+						|| (g_Vars.stagenum == STAGE_PELAGIC
+							&& vprop->chr->chrnum == 0x3c)									  // Pilot 1
+						|| (g_Vars.stagenum == STAGE_PELAGIC
+							&& vprop->chr->chrnum == 0x3e)									  // Pilot 2
+						|| (g_Vars.stagenum == STAGE_PELAGIC
+							&& vprop->chr->chrnum == 0x3f)									  // Pilot 3
+						|| (g_Vars.stagenum == STAGE_DEEPSEA
+							&& vprop->chr->chrnum == 0x00)									  // Elvis
+						|| (g_Vars.stagenum == STAGE_DEEPSEA
+							&& vprop->chr->chrnum == 0x24)									  // Dr. Caroll
+						|| (g_Vars.stagenum == STAGE_DEFENSE
+							&& vprop->chr->chrnum == 0x00)									  // Carrington
+						|| (g_Vars.stagenum == STAGE_ATTACKSHIP 
+							&& vprop->chr->chrnum == 0x00)									  // Elvis
+						|| (g_Vars.stagenum == STAGE_MBR 
+							&& vprop->chr->chrnum == 0x22)									  // Cassandra
+						|| (g_Vars.stagenum == STAGE_WAR 									  // Maian Leader
+							&& vprop->chr->chrnum == 0x3d)) {
+					// Characters that cannot be knocked out with N-Bomb
+					damage = 0;
+					isinvincible = true;
+				}
+				else if ((g_Vars.stagenum == STAGE_DEFECTION
+							&& vprop->chr->chrnum == 0x25)									  // Secretary
+						|| (g_Vars.stagenum == STAGE_INVESTIGATION
+							&& (vprop->chr->chrnum == 0x35 || vprop->chr->chrnum == 0x36
+								|| vprop->chr->chrnum == 0x37 || vprop->chr->chrnum == 0x38)) // Lab Tech
+						|| (g_Vars.stagenum == STAGE_CHICAGO
+							&& (vprop->chr->chrnum == 0x1a || vprop->chr->chrnum == 0x1b
+								|| vprop->chr->chrnum == 0x1c || vprop->chr->chrnum == 0x1d)) // CIA
+						|| (g_Vars.stagenum == STAGE_AIRBASE
+							&& (vprop->chr->chrnum == 0x00 || vprop->chr->chrnum == 0x01
+								|| vprop->chr->chrnum == 0x02 || vprop->chr->chrnum == 0x03
+								|| vprop->chr->chrnum == 0x04 || vprop->chr->chrnum == 0x05
+								|| vprop->chr->chrnum == 0x06 || vprop->chr->chrnum == 0x07
+								|| vprop->chr->chrnum == 0x08 || vprop->chr->chrnum == 0x09
+								|| vprop->chr->chrnum == 0x0a || vprop->chr->chrnum == 0x0b
+								|| vprop->chr->chrnum == 0x0c || vprop->chr->chrnum == 0x0d
+								|| vprop->chr->chrnum == 0x0e || vprop->chr->chrnum == 0x0f)) // Alaskan Guard
+						|| (g_Vars.stagenum == STAGE_AIRBASE
+							&& vprop->chr->chrnum == 0x38)									  // Stewardess
+						|| (g_Vars.stagenum == STAGE_AIRBASE
+							&& vprop->chr->chrnum == 0x39)									  // Secretary
+						|| (g_Vars.stagenum == STAGE_AIRBASE
+							&& vprop->chr->chrnum == 0x3c)									  // Office Worker 1
+						|| (g_Vars.stagenum == STAGE_AIRBASE
+							&& vprop->chr->chrnum == 0x3d)									  // Office Worker 2
+						|| (g_Vars.stagenum == STAGE_AIRFORCEONE
+							&& (vprop->chr->chrnum == 0x01 || vprop->chr->chrnum == 0x04
+								|| vprop->chr->chrnum == 0x05))								  // Overall
+						|| (g_Vars.stagenum == STAGE_AIRFORCEONE
+							&& (vprop->chr->chrnum == 0x06 || vprop->chr->chrnum == 0x07
+								|| vprop->chr->chrnum == 0x08 || vprop->chr->chrnum == 0x09
+								|| vprop->chr->chrnum == 0x0a || vprop->chr->chrnum == 0x0b
+								|| vprop->chr->chrnum == 0x0c || vprop->chr->chrnum == 0x0d
+								|| vprop->chr->chrnum == 0x0e || vprop->chr->chrnum == 0x0f
+								|| vprop->chr->chrnum == 0x10 || vprop->chr->chrnum == 0x11
+								|| vprop->chr->chrnum == 0x12 || vprop->chr->chrnum == 0x13
+								|| vprop->chr->chrnum == 0x14 || vprop->chr->chrnum == 0x15
+								|| vprop->chr->chrnum == 0x16 || vprop->chr->chrnum == 0x17)) // Presidential Security
+						|| (g_Vars.stagenum == STAGE_AIRFORCEONE
+							&& vprop->chr->chrnum == 0x19)									  // Pilot 1
+						|| (g_Vars.stagenum == STAGE_AIRFORCEONE
+							&& vprop->chr->chrnum == 0x1a)									  // Pilot 2
+						|| (g_Vars.stagenum == STAGE_AIRFORCEONE
+							&& vprop->chr->chrnum == 0x1b)									  // Stewardess
+						|| (g_Vars.stagenum == STAGE_AIRFORCEONE
+							&& vprop->chr->chrnum == 0x1c)									  // Steward
+						|| (g_Vars.stagenum == STAGE_PELAGIC
+							&& vprop->chr->chrnum == 0x4e)									  // Lab Tech 1
+						|| (g_Vars.stagenum == STAGE_PELAGIC
+							&& vprop->chr->chrnum == 0x4f)									  // Lab Tech 2
+						|| (g_Vars.stagenum == STAGE_PELAGIC
+							&& vprop->chr->chrnum == 0x50)									  // Lab Tech 3
+						|| (g_Vars.stagenum == STAGE_PELAGIC
+							&& vprop->chr->chrnum == 0x60)									  // Angry Pilot
+						|| (g_Vars.stagenum == STAGE_DEFENSE								  // Hostages
+							&& (vprop->chr->chrnum == 0x01 || vprop->chr->chrnum == 0x02
+								|| vprop->chr->chrnum == 0x03 || vprop->chr->chrnum == 0x04
+								|| vprop->chr->chrnum == 0x06 || vprop->chr->chrnum == 0x07
+								|| vprop->chr->chrnum == 0x08))) {
+					// Characters that can be knocked out with N-Bomb
+					damage = 0;
+				}
+			}
 		}
 
 		if (vprop->type == PROPTYPE_PLAYER) {
@@ -4922,7 +5031,7 @@ void chrDamage(struct chrdata *chr, f32 damage, struct coord *vector, struct gse
 					chr->blurdrugamount += gsetGetBlurAmount(gset);
 					chr->blurnumtimesdied = 0;
 
-					if (!chr->aibot && chr->blurdrugamount >= TICKS(5000)) {
+					if (!chr->aibot && chr->blurdrugamount >= TICKS(5000) && !isinvincible) {
 						onehitko = true;
 					}
 				}

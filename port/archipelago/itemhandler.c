@@ -157,6 +157,7 @@ extern int hasNPCs;
 extern int hasAlternateExits;
 extern int hasPickupsanity;
 extern int hasGlassanity;
+extern int hasInvincibleMissionObjs;
 
 extern bool showLocationName;
 
@@ -456,6 +457,7 @@ void resetAP(int restartGame)
     hasNPCs = 0;
     hasPickupsanity = 0;
     hasGlassanity = 0;
+    hasInvincibleMissionObjs = 0;
 
     hasVictory = false;
 

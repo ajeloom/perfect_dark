@@ -97,6 +97,7 @@ extern u32 unlockedCharacters[6];
 int hasAlternateExits;
 int hasPickupsanity;
 int hasGlassanity;
+int hasInvincibleMissionObjs;
 
 extern int randomMusic;
 extern int randomEnemyHeads;
@@ -2079,6 +2080,10 @@ bool Initialize() {
 
         if (data.contains("glassanity")) {
             hasGlassanity = data.at("glassanity");
+        }
+
+        if (data.contains("invincible_mission_objects")) {
+            hasInvincibleMissionObjs = data.at("invincible_mission_objects");
         }
 
         if (data.contains("random_music")) {

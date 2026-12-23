@@ -89,6 +89,8 @@ int numberOfAmmoCratesPickedUp = 0;
 
 extern int hasGlassanity;
 
+extern int hasInvincibleMissionObjs;
+
 void rng2SetSeed(u32 seed);
 
 struct weaponobj *g_Proxies[30];
@@ -15703,6 +15705,57 @@ void objDamage(struct defaultobj *obj, f32 damage, struct coord *pos, s32 weapon
 	}
 
 	damage = obj->damage + damage;
+
+	// Mission critical objects cannot be destroyed
+	if (hasInvincibleMissionObjs) {
+		if ((obj->type == OBJTYPE_MULTIMONITOR
+				&& ((g_Vars.stagenum == STAGE_DEFECTION 
+						&& (obj->pad == PAD_AME_013C || obj->pad == PAD_AME_025C))  	 	  // Hubs
+					|| g_Vars.stagenum == STAGE_VILLA										  // Wind generator switches
+					|| g_Vars.stagenum == STAGE_G5BUILDING								 	  // Damping field computer
+					|| (g_Vars.stagenum == STAGE_AIRBASE && obj->pad == PAD_CAVE_0156)		  // Monitor system
+					|| g_Vars.stagenum == STAGE_PELAGIC										  // Power source switches
+					|| g_Vars.stagenum == STAGE_DEFENSE										  // Autogun switches
+					|| (g_Vars.stagenum == STAGE_ATTACKSHIP && obj->pad == PAD_LEE_01F1) 	  // Hangar door switch
+					|| (g_Vars.stagenum == STAGE_MAIANSOS && obj->pad == PAD_SEV_0435)))	  // Distress signal computer
+				|| (obj->type == OBJTYPE_SINGLEMONITOR
+					&& ((g_Vars.stagenum == STAGE_DEFECTION && obj->pad == PAD_AME_01B6) 	  // Computer
+						|| (g_Vars.stagenum == STAGE_INVESTIGATION
+							&& (obj->pad == PAD_EAR_0214 || obj->pad == PAD_EAR_0215
+								|| obj->pad == PAD_EAR_024E || obj->pad == PAD_EAR_024F
+								|| obj->pad == PAD_EAR_0250 || obj->pad == PAD_EAR_0251
+								|| obj->pad == PAD_EAR_0252 || obj->pad == PAD_EAR_0253
+								|| obj->pad == PAD_EAR_0254 || obj->pad == PAD_EAR_0255
+								|| obj->pad == PAD_EAR_0256 || obj->pad == PAD_EAR_0257
+								|| obj->pad == PAD_EAR_0258 || obj->pad == PAD_EAR_0259
+								|| obj->pad == PAD_EAR_025A))								  // Computers
+						|| (g_Vars.stagenum == STAGE_EXTRACTION && obj->pad == PAD_ARK_019E)  // Elevator computer
+						|| g_Vars.stagenum == STAGE_VILLA									  // Computers
+						|| (g_Vars.stagenum == STAGE_G5BUILDING 
+							&& (obj->pad == PAD_DEPO_00E6 || obj->pad == PAD_DEPO_00E8
+								|| obj->pad == PAD_DEPO_00E9 || obj->pad == PAD_DEPO_00EA
+								|| obj->pad == PAD_DEPO_00EC))								  // Laser and safe switch
+						|| (g_Vars.stagenum == STAGE_INFILTRATION 
+							&& (obj->pad == PAD_LUE_0406 || obj->pad == PAD_LUE_0407 
+								|| obj->pad == PAD_LUE_0408))								  // Lift and antenna switch
+						|| (g_Vars.stagenum == STAGE_RESCUE 
+							&& (obj->pad == PAD_LIP_0427 || obj->pad == PAD_LIP_045C))		  // Computer and switch
+						|| (g_Vars.stagenum == STAGE_ESCAPE 
+							&& (obj->pad == PAD_TRA_03FD || obj->pad == PAD_TRA_048E))		  // Hangar door switches
+						|| (g_Vars.stagenum == STAGE_AIRFORCEONE && obj->pad == PAD_RIT_0112) // Autopilot switch
+						|| (g_Vars.stagenum == STAGE_AIRFORCEONE && obj->pad == PAD_RIT_0168) // Lift switch
+						|| (g_Vars.stagenum == STAGE_PELAGIC && obj->pad == PAD_DAM_0201)))	  // Moon Lift switch
+				|| (obj->type == OBJTYPE_BASIC
+					&& ((g_Vars.stagenum == STAGE_INVESTIGATION && obj->pad == PAD_EAR_0157)  // Radioactive isotope
+						|| (g_Vars.stagenum == STAGE_ESCAPE && obj->pad == PAD_TRA_048A)	  // Medical containment door switch
+						|| (g_Vars.stagenum == STAGE_DEFENSE && obj->pad == PAD_IMP_021C)))	  // Firing range computer
+				|| (obj->type == OBJTYPE_HOVERCAR											  // Hovercar
+					&& g_Vars.stagenum == STAGE_CHICAGO)
+				|| (obj->type == OBJTYPE_AUTOGUN											  // Autogun
+						&& g_Vars.stagenum == STAGE_DEFENSE)) {
+			damage = 0;
+		}
+	}
 
 	if (damage >= 32767) {
 		obj->damage = 32767;
