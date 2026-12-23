@@ -62,7 +62,11 @@ jobs:
         with:
           submodules: recursive
       - name: Build pd.i686
-        run: cmake -G"Unix Makefiles" -Bbuild -DCMAKE_C_FLAGS=-m32 -DCMAKE_CXX_FLAGS=-m32 . && cmake --build build -j
+        run: |
+          cmake -G"Unix Makefiles" -Bbuild -DCMAKE_C_FLAGS=-m32 -DCMAKE_CXX_FLAGS=-m32 \
+          -DOPENSSL_SSL_LIBRARY=/usr/lib/i386-linux-gnu/libssl.so \
+          -DOPENSSL_CRYPTO_LIBRARY=/usr/lib/i386-linux-gnu/libcrypto.so . \
+          && cmake --build build -j
       # - name: Build pd.pal.i686
       #   run: cmake -G"Unix Makefiles" -Bbuild_pal -DCMAKE_C_FLAGS=-m32 -DCMAKE_CXX_FLAGS=-m32 -DROMID=pal-final . && cmake --build build_pal -j
       # - name: Build pd.jpn.i686
