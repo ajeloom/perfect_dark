@@ -31,7 +31,6 @@ APClient* ap;
 char* clientVersion = "0.8.3";
 
 extern bool showConsole;
-HANDLE inputThread = NULL;
 
 std::string URI;
 std::string slotName;
@@ -1775,42 +1774,6 @@ std::map<int, std::string> locationNames = {
     {66906, "Challenge 30: Mauler"},
     {66908, "Challenge 30: DY357 Magnum"},
 };
-
-// Console for debugging purposes
-void APInitConsole()
-{
-    if (showConsole) {
-        AllocConsole();
-        SetConsoleTitleA("Perfect Dark - Archipelago Console");
-
-        freopen("CONOUT$", "w", stdout);
-        freopen("CONOUT$", "w", stderr);
-        freopen("CONIN$", "r", stdin);
-
-        std::cin.clear();
-        std::cout.clear();
-        std::cerr.clear();
-
-        system("cls");
-
-        printf("Version: %s\n", clientVersion);
-        printf("If you are using an incompatible version of the APWorld, then it will not work correctly.\n");
-        PrintCommands();
-
-    }
-}
-
-void APCloseConsole() {
-    if (inputThread) {
-        CloseHandle(inputThread);
-        inputThread = NULL;
-    }
-    
-    FreeConsole();
-    fclose(stdout);
-    fclose(stderr);
-    fclose(stdin);
-}
 
 void apSendCommand(char *line)
 {
