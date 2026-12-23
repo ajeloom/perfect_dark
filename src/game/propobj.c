@@ -17875,13 +17875,13 @@ s32 propPickupByPlayer(struct prop *prop, bool showhudmsg)
 					given = true;
 				}
 				else if (weaponProgressionType == WEAPONPROG_ONEGUN
-						&& weapon->weaponnum == WEAPON_LAPTOPGUN
+						&& weapon->weaponnum == WEAPON_LASER
 						&& (progressiveWeaponNumbers[progressiveWeapon] == WEAPON_TIMEDMINE
 						|| progressiveWeaponNumbers[progressiveWeapon] == WEAPON_PROXIMITYMINE
 						|| progressiveWeaponNumbers[progressiveWeapon] == WEAPON_GRENADE
 						|| progressiveWeaponNumbers[progressiveWeapon] == WEAPON_REMOTEMINE
 						|| progressiveWeaponNumbers[progressiveWeapon] == WEAPON_NBOMB)) {
-					// Allow Laptop Gun in your inventory if on Mines, Grenade, and N-Bomb
+					// Allow Laser in your inventory if on Mines, Grenade, and N-Bomb
 					count = invGiveWeaponsByProp(prop);
 					given = true;
 				}
