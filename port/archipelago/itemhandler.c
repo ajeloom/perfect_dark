@@ -375,19 +375,18 @@ int progressiveRifleNumbers[7] = {
     WEAPON_SUPERDRAGON,
 };
 
-int progressiveExplosiveNumbers[9] = {
+int progressiveExplosiveNumbers[8] = {
     WEAPON_UNARMED,
     WEAPON_TIMEDMINE,
     WEAPON_PROXIMITYMINE,
     WEAPON_GRENADE,
     WEAPON_SLAYER,
     WEAPON_REMOTEMINE,
-    WEAPON_NBOMB,
     WEAPON_ROCKETLAUNCHER,
     WEAPON_DEVASTATOR,
 };
 
-int progressiveOtherWeaponNumbers[10] = {
+int progressiveOtherWeaponNumbers[11] = {
     WEAPON_UNARMED,
     WEAPON_COMBATKNIFE,
     WEAPON_PSYCHOSISGUN,
@@ -397,6 +396,7 @@ int progressiveOtherWeaponNumbers[10] = {
     WEAPON_SNIPERRIFLE,
     WEAPON_SHOTGUN,
     WEAPON_REAPER,
+    WEAPON_NBOMB,
     WEAPON_FARSIGHT,
 };
 

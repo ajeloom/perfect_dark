@@ -1441,15 +1441,6 @@ void invRemoveLockedWeapons(void)
 						continue;
 					}
 				}
-				else if (g_Vars.stagenum == STAGE_CHICAGO
-						|| g_Vars.stagenum == STAGE_G5BUILDING
-						|| g_Vars.stagenum == STAGE_MAIANSOS) {
-					if (i == WEAPON_TIMEDMINE 
-							&& unlockedWeapons[WEAPON_TIMEDMINE] == 1
-							&& progressiveExplosiveNumbers[progressiveExplosive] == WEAPON_NBOMB) {
-						continue;
-					}
-				}
 			}
 
 			switch (i) {
@@ -1497,7 +1488,6 @@ void invRemoveLockedWeapons(void)
 				case WEAPON_ROCKETLAUNCHER:
 				case WEAPON_SLAYER:
 				case WEAPON_GRENADE:
-				case WEAPON_NBOMB:
 				case WEAPON_TIMEDMINE:
 				case WEAPON_PROXIMITYMINE:
 				case WEAPON_REMOTEMINE:
@@ -1514,6 +1504,7 @@ void invRemoveLockedWeapons(void)
 				case WEAPON_CROSSBOW:
 				case WEAPON_TRANQUILIZER:
 				case WEAPON_LASER:
+				case WEAPON_NBOMB:
 				case WEAPON_PSYCHOSISGUN:
 					if (progressiveOtherWeapon >= 0 
 							&& i != progressiveOtherWeaponNumbers[progressiveOtherWeapon]) {
@@ -1777,14 +1768,6 @@ void invGetProgressiveWeapons(void)
 		if (progressiveExplosive > 0) {
 			invGiveSingleWeapon(progressiveExplosiveNumbers[progressiveExplosive]);
 
-			// Need a weapon to blow up the wall
-			if (g_Vars.stagenum == STAGE_SKEDARRUINS
-					&& progressiveExplosiveNumbers[progressiveExplosive] == WEAPON_NBOMB
-					&& progressivePistolNumbers[progressivePistol] != WEAPON_PHOENIX
-					&& progressiveRifleNumbers[progressiveRifle] != WEAPON_SUPERDRAGON) {
-				invGiveSingleWeapon(WEAPON_TIMEDMINE);
-			}
-
 			// Give explosive for Glassanity
 			if (hasGlassanity) {
 				if (g_Vars.stagenum == STAGE_INVESTIGATION
@@ -1798,14 +1781,6 @@ void invGetProgressiveWeapons(void)
 					else if (unlockedWeapons[WEAPON_ROCKETLAUNCHER] == 1
 							&& progressiveExplosiveNumbers[progressiveExplosive] != WEAPON_ROCKETLAUNCHER) {
 						invGiveSingleWeapon(WEAPON_ROCKETLAUNCHER);
-					}
-				}
-				else if (g_Vars.stagenum == STAGE_CHICAGO
-						|| g_Vars.stagenum == STAGE_G5BUILDING
-						|| g_Vars.stagenum == STAGE_MAIANSOS) {
-					if (unlockedWeapons[WEAPON_TIMEDMINE] == 1
-							&& progressiveExplosiveNumbers[progressiveExplosive] == WEAPON_NBOMB) {
-						invGiveSingleWeapon(WEAPON_TIMEDMINE);
 					}
 				}
 			}
