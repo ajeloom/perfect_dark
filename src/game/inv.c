@@ -1300,10 +1300,16 @@ void invRemoveLockedWeapons(void)
 				continue;
 			}
 
-			if (g_Vars.stagenum == STAGE_G5BUILDING
-					&& i == WEAPON_REMOTEMINE
-					&& unlockedWeapons[WEAPON_REMOTEMINE] == 1) {
-				continue;
+			if (g_Vars.stagenum == STAGE_G5BUILDING) {
+				if (i == WEAPON_TIMEDMINE
+						&& unlockedWeapons[WEAPON_TIMEDMINE] == 1
+						&& unlockedWeapons[WEAPON_REMOTEMINE] == 0) {
+					continue;
+				}
+				else if (i == WEAPON_REMOTEMINE
+						&& unlockedWeapons[WEAPON_REMOTEMINE] == 1) {
+					continue;
+				}
 			}
 
 			if ((g_Vars.stagenum == STAGE_AIRFORCEONE 
@@ -1622,9 +1628,14 @@ void invGetProgressiveWeapons(void)
 			}
 		}
 
-		if (g_Vars.stagenum == STAGE_G5BUILDING
-				&& unlockedWeapons[WEAPON_REMOTEMINE]) {
-			invGiveSingleWeapon(WEAPON_REMOTEMINE);
+		if (g_Vars.stagenum == STAGE_G5BUILDING) {
+			if (unlockedWeapons[WEAPON_TIMEDMINE] == 1
+					&& unlockedWeapons[WEAPON_REMOTEMINE] == 0) {
+				invGiveSingleWeapon(WEAPON_TIMEDMINE);
+			}
+			else if (unlockedWeapons[WEAPON_REMOTEMINE] == 1) {
+				invGiveSingleWeapon(WEAPON_REMOTEMINE);
+			}
 		}
 
 		// Start with other items from original mission
