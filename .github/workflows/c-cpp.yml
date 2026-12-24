@@ -23,9 +23,24 @@ jobs:
             git
             make
             mingw-w64-i686-toolchain
-            mingw-w64-i686-SDL2
             mingw-w64-i686-zlib
             mingw-w64-i686-cmake
+      - name: Build SDL2 for i686
+        run: |
+          git clone --depth 1 --branch release-2.32.10 https://github.com/libsdl-org/SDL.git SDL2
+
+          cmake -S SDL2 -B SDL2/build -G "Unix Makefiles" \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_INSTALL_PREFIX=/mingw32 \
+            -DSDL_SHARED=ON \
+            -DSDL_STATIC=ON
+
+          cmake --build SDL2/build --parallel
+          cmake --install SDL2/build
+
+          test -f /mingw32/include/SDL2/SDL.h
+          test -f /mingw32/lib/libSDL2.dll.a
+          test -f /mingw32/bin/SDL2.dll
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
