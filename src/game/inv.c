@@ -29,6 +29,7 @@ extern int progressiveRifleNumbers[7];
 extern int progressiveExplosiveNumbers[9];
 extern int progressiveOtherWeaponNumbers[10];
 
+extern int hasPickupsanity;
 extern int hasGlassanity;
 
 void invClear(void)
@@ -1337,6 +1338,14 @@ void invRemoveLockedWeapons(void)
 				continue;
 			}
 
+			if (hasPickupsanity) {
+				if (g_Vars.stagenum == STAGE_EXTRACTION
+						&& i == WEAPON_TIMEDMINE 
+						&& unlockedWeapons[WEAPON_TIMEDMINE] == 1) {
+					continue;
+				}
+			}
+
 			if (hasGlassanity) {
 				if (g_Vars.stagenum == STAGE_INVESTIGATION
 						|| g_Vars.stagenum == STAGE_AIRBASE
@@ -1662,6 +1671,14 @@ void invGetProgressiveWeapons(void)
 
 			if (unlockedWeapons[WEAPON_COMBATBOOST] == 1) {
 				invGiveSingleWeapon(WEAPON_COMBATBOOST);
+			}
+		}
+
+		// Give explosive for Pickupsanity
+		if (hasPickupsanity) {
+			if (g_Vars.stagenum == STAGE_EXTRACTION
+					&& unlockedWeapons[WEAPON_TIMEDMINE] == 1) {
+				invGiveSingleWeapon(WEAPON_TIMEDMINE);
 			}
 		}
 
