@@ -172,7 +172,7 @@ jobs:
           retention-days: 0
 
   build-x86_64-osx:
-    runs-on: macos-14
+    runs-on: macos-15-intel
     steps:
       - name: Install dependencies
         run: |
@@ -210,7 +210,7 @@ jobs:
           retention-days: 0
 
   build-arm64-osx:
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - name: Install dependencies
         run: |
