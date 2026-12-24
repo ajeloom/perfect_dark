@@ -39,11 +39,6 @@ char status[32] = "Not connected\n";
 
 char buffer[200];
 
-bool error = false;
-bool connected = false;
-bool roomInfo = false;
-bool roomUpdate = false;
-
 int nextCheckToGet = 0;
 extern int lastReceivedItemIndex;
 
@@ -1830,6 +1825,11 @@ void apSendCommand(char *line)
 }
 
 bool Initialize() {
+    bool error = false;
+    bool connected = false;
+    bool roomInfo = false;
+    bool roomUpdate = false;
+
     // Generate a uuid
     std::string uuid = ap_get_uuid(UUID_FILE);
 
