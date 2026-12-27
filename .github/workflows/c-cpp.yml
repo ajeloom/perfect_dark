@@ -25,7 +25,7 @@ jobs:
             mingw-w64-i686-toolchain
             mingw-w64-i686-zlib
             mingw-w64-i686-cmake
-            mingw-w64-i686-python3
+            mingw-w64-i686-python
       - name: Build SDL2 for i686
         run: |
           git clone --depth 1 --branch release-2.32.10 https://github.com/libsdl-org/SDL.git SDL2
