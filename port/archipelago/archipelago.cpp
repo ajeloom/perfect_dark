@@ -1825,11 +1825,6 @@ void apSendCommand(char *line)
 }
 
 bool Initialize() {
-    bool error = false;
-    bool connected = false;
-    bool roomInfo = false;
-    bool roomUpdate = false;
-
     // Generate a uuid
     std::string uuid = ap_get_uuid(UUID_FILE);
 
@@ -1861,9 +1856,8 @@ bool Initialize() {
 
     // Set event callbacks
     // Called when the socket gets connected
-    ap->set_socket_connected_handler([&connected]() {
+    ap->set_socket_connected_handler([]() {
         // printf("socket connected\n");
-        connected = true;
         sprintf(status, "Connected\n");
         failedToConnectTotal = 0;
     });
@@ -1872,9 +1866,8 @@ bool Initialize() {
     setAPConnectionText(buffer);
 
     // Called when connect or a ping failed - no action required, reconnect is automatic
-    ap->set_socket_error_handler([&error](const std::string& msg) {
+    ap->set_socket_error_handler([](const std::string& msg) {
         printf("socket error: %s\n", msg.c_str());
-        error = true;
         sprintf(status, "Not connected\n");
         sprintf(buffer, "Socket Error. Reconnecting...\n");
         setAPConnectionText(buffer);
@@ -2136,7 +2129,7 @@ bool Initialize() {
 	});
 
     // Called when the server sent room info. send ConnectSlot from this callback
-    ap->set_room_info_handler([&roomInfo]() {
+    ap->set_room_info_handler([]() {
         // printf("Server sent room info\n");
         std::list<std::string> tags;
         tags.push_back("AP");
@@ -2144,12 +2137,11 @@ bool Initialize() {
             tags.push_back("DeathLink");
         }
         ap->ConnectSlot(slotName, password, 0b111, tags, VERSION_TUPLE);
-        roomInfo = true;
     });
 
     // Sent when there is a need to update information about the present game session
-    ap->set_room_update_handler([&roomUpdate]() {
-        roomUpdate = true;
+    ap->set_room_update_handler([]() {
+        
     });
 
     // Called when receiving items - previously received after connect and new over time
